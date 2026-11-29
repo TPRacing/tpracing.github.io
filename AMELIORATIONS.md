@@ -553,10 +553,11 @@ Actionnables sans contenu de Thomas :
 - [x] ~~@starting-style : fondu de FERMETURE de la lightbox galerie~~ — vérifié le 27/07 : la fermeture FOND DÉJÀ
       (transition opacity/visibility .3s dans les deux sens), l'hypothèse « fermeture sèche » de la veille était fausse ;
       @starting-style reste utile pour de futurs popovers — source : MDN @starting-style (Baseline 2024)
-- [ ] Popovers partenaires ancrés (attribut popover + CSS anchor positioning, zéro JS) sur la bande défilante : mini-carte
+- [x] Popovers partenaires ancrés (attribut popover + CSS anchor positioning, zéro JS) sur la bande défilante : mini-carte
       marine/filet or par logo (nom, statut, lien), marquee en pause via :has(:popover-open), accessible clavier/mobile là où
       le survol seul ne l'est pas — sources : nexgismo.com (anchor positioning 2026), caniuse (Chrome 125+/Safari 26+/
       Firefox 147+) → @supports requis, fallback = lien direct actuel
+      CADUC 29/11 : la bande défilante n'existe plus depuis la v3. Sur le mur statique, chaque case porte déjà son nom accessible et son lien direct ; une mini-carte au survol redirait le logo sans rien ajouter (test DA : effet, pas matière). Rouvrir seulement si les cartes d'activation (item « Mur partenaires narratif ») arrivent.
 - [x] ~~corner-shape: bevel en @supports : la version NATIVE des coins biseautés maison (aujourd'hui en clip-path qui rogne
       outline et ombres) sur cartes/boutons/badges — source : smashingmagazine.com/2026/03 (corner-shape, Chrome 139+)~~
       ÉCARTÉ le 18/08 sur données, pas sur impression : browser-compat-data de MDN (fichier css/properties/corner-shape.json
@@ -590,8 +591,8 @@ Actionnables sans contenu de Thomas :
       nommée — sources : pierregasly.com (« 10 CREW »), emilien-denner.com (monogramme ED21) — ATTEND accord (marque)
 - [ ] Contact à deux canaux (Partenariats / Médias-presse) + kit presse statique (logo, 3-4 photos HD, bio courte, fiche 47)
       — source : theopourchaire.com (contact pilote + agence séparés) — ATTEND décision + contenus
-- [ ] Cartes photo « partenaires en situation » (crops des stickers sur kart/combinaison/casque) en complément de la bande
-      logos — source : audif1.com (alt « Sidepod of the R26 with the main sponsor logo… ») — ATTEND choix de photos nettes
+- [ ] Cartes photo « partenaires en situation » (crops des stickers sur kart/combinaison/casque) en complément du mur des
+      logos (requalifié 29/11 : « bande » → mur v3) — source : audif1.com (alt « Sidepod of the R26 with the main sponsor logo… ») — ATTEND choix de photos nettes
 - [ ] Icônes animées « direction de course » (rampe de feux en séparateur, damier, feu vert) en SVG+CSS maison, fil rouge
       avec le jeu de la 404 — source : williamsf1.com (bibliothèque de 28 Lottie race-control) — À DOSER, sobriété d'abord
 Écartés en connaissance de cause : passeport de fan gamifié d'alexalbon.com (contraire au « ça en fait trop » du 25/07),
@@ -605,9 +606,10 @@ Actionnables sans contenu de Thomas :
       studiomeyer.io/en/blog/webdesign-trends-2026-reality-check (la typo cinétique « a surpromis » : à réserver au hero
       ou à une transition de section, jamais généralisée) et elements.envato.com/learn/web-design-trends (le texte
       surdimensionné devient élément de mise en page, pas simple contenu)
-- [ ] Popovers partenaires ancrés : l'item de la veille du 26/07 change de statut. **CSS anchor positioning est passé
+- [x] Popovers partenaires ancrés : l'item de la veille du 26/07 change de statut. **CSS anchor positioning est passé
       Baseline en 2026 et caniuse le donne à 81,67 % (Chrome 125+, Safari 26, Firefox 147, Android 150)** — il reste un
       enrichissement sous @supports, mais ce n'est plus une pièce exotique — source : caniuse.com/css-anchor-positioning
+      CADUC 29/11 : même motif que l'item du 26/07 ci-dessus (plus de bande, mur statique).
 - [ ] `:open` (Baseline mai 2026) : styler les états ouvert/fermé de `details` et `dialog` sans classe JS — utile le jour
       où l'accordéon des mentions légales et la lightbox passeront en éléments natifs — source : web.dev/blog/baseline-digest-may-2026
 - [ ] Requêtes de style de conteneur (Baseline mai 2026) : piloter les variantes claires/marine des cartes par une
@@ -657,7 +659,7 @@ Actionnables sans contenu de Thomas :
       ensuite dans le site : `.trust` porte `margin: 66px auto 0`, `.part-cta` portait `margin: 0 auto`.
       Corrigé le jour même (66 px, le pas de la section elle-même). Pourquoi c'est TPRacing : la DA se dit
       « tendue, pas flottante », et une composition tendue suppose des intervalles tenus, pas des blocs collés.
-- [ ] **Rail de position sous une rangée qui déborde** : baltic-watches.com pose sous son carrousel un filet
+- [x] **Rail de position sous une rangée qui déborde** : baltic-watches.com pose sous son carrousel un filet
       d'un pixel sur toute la largeur du contenu, avec un segment plus épais et plus sombre qui indique la
       position et l'étendue visible ; la 3e carte est volontairement coupée par le bord de l'écran pour dire
       « il y en a d'autres ». Mécanisme : un rail statique + un segment en `transform: translateX()` piloté
@@ -665,6 +667,7 @@ Actionnables sans contenu de Thomas :
       est déjà exactement ce langage, un rail de bande partenaires en serait la déclinaison locale et rendrait
       lisible le fait que la bande contient 18 logos et pas 6. À doser : la bande défile toute seule, un
       indicateur de position sur un ruban infini peut être plus bavard qu'utile.
+      CADUC 29/11 : le mur v3 montre les 18 logos d'un coup sans défilement, il n'y a plus de rangée qui déborde à signaler.
 - [x] **En-tête de section « titre à gauche, signature à droite, filet sous la ligne »** : birelart.com pose
       « MISSION AND VALUES » en très grandes capitales à gauche, la marque en petit et une phrase courte à
       droite, et un filet fin sur toute la largeur juste dessous. Pourquoi c'est TPRacing : le site a déjà la
@@ -1186,10 +1189,11 @@ Pour la routine du feed Instagram (`maj-feed-insta-site`, section « Les dernier
   `performance.getEntriesByType('resource')` ne montre plus aucune entrée `index.html`, et la
   lightbox a été rouverte pour contrôle (bonne image, focus sur le bouton Fermer, Échap qui rend le
   focus à la vignette).
-- [ ] Le bouton de pause de la bande arrive dans l'ordre de tabulation APRÈS les 13 tuiles qu'il
+- [x] Le bouton de pause de la bande arrive dans l'ordre de tabulation APRÈS les 13 tuiles qu'il
   commande. Sans conséquence aujourd'hui, la bande se figeant déjà au `:focus-within` dès la
   première tuile, mais si le `:focus-within` disparaissait un jour il faudrait remonter le bouton
   avant la bande.
+      CADUC 29/11 : bande et bouton de pause retirés par la v3, plus aucun élément animé en boucle à mettre en pause sur l'accueil.
 
 ### Constats de l'audit ACCESSIBILITÉ du 15/11 (5 pages x 1280 et 390, axe-core 4.10.2 WCAG 2.2 AA + contraste au pixel + parcours clavier + contraste forcé + mouvement réduit)
 
@@ -1438,6 +1442,14 @@ une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se v
 
 ## Journal
 
+- 2026-11-29 (routine, AXE A : requalification du backlog, annoncée le 28/11 ; derniers axes B 28/11, C 27/11, B 26/11).
+  T7 monté, À JOUR (8631edf). Mac en veille par intermittence pendant le run (horloge qui saute, `git pull` et captures
+  figés) : relancé sous `caffeinate -i`. Mur des partenaires regardé à 1280 (filets complets, 0 débordement, 0 erreur
+  console). **Requalifiés caducs** (la bande défilante et son bouton pause n'existent plus depuis la v3, aucune animation
+  en boucle sur l'accueil) : popovers ancrés sur la bande (26/07 et sa reprise), rail de position sous la bande, ordre de
+  tabulation du bouton pause ; « partenaires en situation » reformulé en complément du MUR. Backlog relu en entier : rien
+  de disponible sans contenu ou accord de Thomas qui passe le test DA, donc **aucune modification du site** ce jour
+  (pas de changement gratuit). SEO : rien modifié, RAS ; relecture Search Console du sitemap prévue le 30/11.
 - 2026-11-28 (routine, AXE B : audit, dimension **QUALITÉ VISUELLE**, n°4, la plus ancienne de la rotation (03/11) ;
   derniers axes C 27/11, B 26/11, A 25/11 ; commit 7c04fb7). T7 monté, À JOUR. Backlog relu pour un axe A : tout ce qui
   reste est bloqué sur Thomas ou caduc (la bande partenaires défilante et son bouton pause n'existent plus depuis la v3 :
