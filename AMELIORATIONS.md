@@ -1442,6 +1442,26 @@ une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se v
 
 ## Journal
 
+- 2026-11-30 (routine, AXE B : audit, dimension **SEO TECHNIQUE + résultats Google réels + Search Console**, la
+  passe SEO hebdomadaire (dernière vraie passe le 24/11) ; derniers axes A 29/11, B 28/11, C 27/11 ; commit af79f49).
+  T7 monté, À JOUR. **Technique (5 pages)** : titles et descriptions uniques, 1 h1 par page, hiérarchie propre, 0 image
+  sans alt (les 2 `<img>` relevés sont dans un commentaire du feed), canonical et `max-image-preview` en place, 404 en
+  `noindex, follow`, JSON-LD valide, llms.txt à jour. **Search Console** (Chrome connecté, lecture seule) : 4 pages sur 4
+  indexées, 0 problème sur 90 jours ; 28 jours = 3 clics, 29 impressions, position moyenne 9,7 (requêtes « tp racing »,
+  « thomas racing developpement ») ; sitemap TOUJOURS « Impossible de récupérer » (envoyé le 23/11, jamais lu ; la page
+  est pourtant servie en 200 `application/xml`, XML valide) ; inspection : accueil exploré le 21/11, **pilote.html pas
+  réexploré depuis le 25/10** (son titre du 23/11 « Pilote de sport automobile » n'est donc pas encore dans Google).
+  **Google réel** : « Thomas Papone » → accueil 1er puis images du Progrès ; « TPRacing Thomas Papone Racing » → accueil,
+  pilote, LinkedIn, Kananas ; « site: » → les 4 pages, l'extrait contact porte la description du 23/11 ; « pilote karting
+  Ain Caterham » et « Caterham Academy France pilote 2027 » → caterham.fr et caterhamcars.com, nous absents (attendu,
+  aucun contenu à forcer). **Corrigé** : le nom de site affiché par Google est « GitHub » depuis septembre ; signal
+  incohérent trouvé : le nœud WebSite déclarait le nom LONG en `name` alors que `og:site_name` dit « TPRacing » et que
+  Google demande un nom court et cohérent → `name` « TPRacing », `alternateName` [« TPRacing - Thomas Papone Racing »,
+  « Thomas Papone Racing »] ; `lastmod` de l'accueil au 30/11. Effet à relire à la prochaine passe SEO (Google met des
+  semaines à reprendre un nom de site, et rien ne garantit qu'il le fasse sur un sous-domaine github.io). Aucun texte
+  visible modifié, DA non touchée. **Questions à Thomas** : (a) demander l'indexation de pilote.html dans Search
+  Console (bouton « Demander une indexation », titre et description du 23/11 jamais vus par Google) ? (b) sitemap
+  bloqué depuis août : supprimer puis recréer l'entrée ? (question du 24/11, toujours ouverte). Prochain run : C ou A.
 - 2026-11-29 (routine, AXE A : requalification du backlog, annoncée le 28/11 ; derniers axes B 28/11, C 27/11, B 26/11).
   T7 monté, À JOUR (8631edf). Mac en veille par intermittence pendant le run (horloge qui saute, `git pull` et captures
   figés) : relancé sous `caffeinate -i`. Mur des partenaires regardé à 1280 (filets complets, 0 débordement, 0 erreur
