@@ -107,6 +107,38 @@ charte stricte, jamais de tiret décoratif, site léger. Cocher + consigner au J
 - [ ] Écarté le jour même : l'email en grande case sur deux rangées à gauche (1,3fr / 1fr). Regardé à 1280 : 280 px de
       blanc plat au milieu de la carte, la « plaque sur fond vide » de la liste des interdits.
 
+### Idées de la veille 01/12 (angle neuf : LA GALERIE, comment un site de course montre une SÉRIE de photos)
+
+Sites regardés en 1280 (3 vues) et 390 (3 vues) : williamsf1.com (article « In Photos: Our gallery from Qatar »),
+akkodis-asp-team.com/fr/medias-photos-et-videos.php, magnumphotos.com (hors sport auto : la photo comme marque),
+pierregasly.com/collections/the-gallery ; puis nos chapitres de pilote.html en 1280 et 390. Morts ou hors sujet ce jour :
+williamsf1.com/gallery et astonmartinf1.com/en-GB/gallery (pages 404), media.astonmartinf1.com (portail presse derrière
+connexion), jota-sport.com (domaine inexistant), unitedautosports.com (pas de galerie, carrousel d'actus seulement).
+
+- [ ] **Le damier de photos** (VU chez Akkodis ASP) : mosaïque pleine largeur SANS gouttière ; chaque ligne = un grand carré
+      vidéo (50 %) + 4 petits carrés (2 x 2), lignes alternées en `flex-direction: row-reverse` ; toutes les photos en
+      `filter: grayscale(100%)` sur fond `#000`, et les cases `.img_wrapper:nth-child(4n+2)` et `(4n+3)` (la diagonale du
+      2 x 2) à `opacity: .35` : la mosaïque se lit comme un DRAPEAU À DAMIER fait de photos ; couleur et pleine opacité
+      rendues au survol (`grayscale(0)`). En 390 : 2 colonnes, une grande case pleine largeur toutes les 3 rangées.
+      **Pourquoi c'est TPRacing** : le damier est l'emblème ; une série de photos qui forme un damier marine (cases éteintes
+      sur `--marine`, pas sur noir) et photos duotone, c'est le vocabulaire maison appliqué à la matière photo, pas un effet
+      importé. **Bloqué** : le site n'a plus de galerie depuis la v3 ; en créer une = nouvelle rubrique → question à
+      Thomas. Si oui : cases éteintes en duotone marine (pas en gris), survol qui rallume en couleur, survol inutile en
+      tactile donc en 390 une case sur deux allumée à l'entrée dans l'écran (`animation-timeline: view()`, coupé en
+      mouvement réduit). Rien à brancher hors ligne aujourd'hui (le T7 n'était pas monté).
+- [x] **Constat de validation, rien à faire** : nos chapitres de pilote.html font DÉJÀ ce que fait le meilleur des sites vus
+      (photo pleine + case photo + aplat de couleur, zéro gouttière, en 1280 comme en 390) ; c'est l'alternance photo / aplat
+      qui fait le damier. Ne pas y ajouter de gouttière ni de coins arrondis (ce serait la grille de vignettes générique).
+- [ ] ~~**La galerie en colonne étroite** (VU chez Williams : grille 3 colonnes de ~150 px avec 4 px de gouttière, centrée
+      dans ~450 px à 1280, le reste de l'écran marine vide)~~ ÉCARTÉE : c'est le format d'un corps d'article, à 1280 les
+      deux tiers de l'écran sont vides. À retenir quand même : les 20 photos de Williams partagent UN étalonnage (nuit, bleu
+      de l'équipe) et c'est ce qui en fait une série ; c'est notre règle du duotone, déjà en place.
+- [ ] ~~**Le tirage en situation** (VU chez Gasly : chaque photo vendue montrée encadrée dans un intérieur)~~ ÉCARTÉE : c'est
+      une boutique de tirages, rien à vendre chez TPRacing ; et des intérieurs de magazine importent un langage étranger.
+- [ ] ~~**La photo d'ouverture plein cadre avec passe-partout blanc** (VU chez Magnum : une seule photo de 600 px de large
+      sur 1280, marge blanche régulière, texte minuscule centré dessous)~~ ÉCARTÉE : c'est la grammaire d'une agence photo
+      (la photo est le produit) ; chez nous la photo sert le pilote, et nos ouvertures sont déjà des montages pleine largeur.
+
 ### Idées de la veille 27/11 (angle neuf : LE PREMIER ÉCRAN SUR TÉLÉPHONE, ce qu'un site de course montre en 390 x 844 avant le premier geste)
 Regardés en 390 (DPR 1, user-agent iPhone, bandeaux cookies refusés) puis en 1280, 3 vues chacun : charlesleclerc.com,
 oscarpiastri.com, verstappen.com, premaracing.com, manthey-racing.com, tonykart.com, birelart.com, baltic-watches.com.
@@ -1441,6 +1473,18 @@ par `mask` (le masque ne compte pas dans l'intersection) ou observer un parent. 
 une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se vérifie par `complete/naturalWidth`.
 
 ## Journal
+
+- 2026-12-01 (routine, AXE C : veille par captures, angle neuf **LA GALERIE**, comment un site de course montre une série
+  de photos ; derniers axes B 30/11, A 29/11, B 28/11). T7 NON monté → clone du scratchpad (le T7 aura des commits de
+  retard : `git pull` à son retour). 4 sites capturés en 1280 et 390 (Williams, Akkodis ASP, Magnum, Gasly) + nos
+  chapitres de pilote.html ; 5 adresses mortes ou hors sujet notées au backlog. **Trouvé** : chez Akkodis ASP la mosaïque
+  éteint les cases de la diagonale de chaque 2 x 2 (`nth-child(4n+2)`, `(4n+3)` à `opacity: .35` sur noir, tout en
+  `grayscale(100%)`) et forme un drapeau à damier fait de photos ; idée consignée, BLOQUÉE (le site n'a plus de galerie
+  depuis la v3, en créer une = nouvelle rubrique). Validation : nos chapitres pilote font déjà le damier photo / aplat sans
+  gouttière. Écartées : galerie en colonne étroite (Williams), tirage en situation (Gasly), passe-partout blanc (Magnum).
+  **Aucune modification du site** (rien ne passe le test DA sans Thomas). DA enrichie (règle « une série se lit comme un
+  damier »). SEO : rien modifié, RAS. **Question à Thomas** : une galerie « damier de photos » (cases éteintes en duotone
+  marine, rallumées au survol) sur l'accueil ou la page pilote, ça vous intéresse ? Prochain run : A ou B.
 
 - 2026-11-30 (routine, AXE B : audit, dimension **SEO TECHNIQUE + résultats Google réels + Search Console**, la
   passe SEO hebdomadaire (dernière vraie passe le 24/11) ; derniers axes A 29/11, B 28/11, C 27/11 ; commit af79f49).

@@ -255,6 +255,15 @@ motivés valent autant que les idées retenues, ils empêchent de re-proposer).
 
 ## 5. Journal de DA (une entrée par jour qui touche au design, avec sources)
 
+- **01/12, une série de photos se lit comme un damier** (veille LA GALERIE, captures 1280 et 390 de
+  akkodis-asp-team.com/fr/medias-photos-et-videos.php, williamsf1.com « In Photos » Qatar, magnumphotos.com,
+  pierregasly.com/collections/the-gallery) : quand plusieurs photos se côtoient, elles se posent bord à bord, SANS gouttière
+  ni coin arrondi, et alternent avec un aplat de couleur ou une photo éteinte, ce qui dessine le damier de l'emblème (Akkodis
+  le fait en éteignant la diagonale de chaque 2 x 2, nos chapitres pilote le font avec l'aplat or, blanc ou rouge). Interdit
+  qui en sort : la grille de vignettes égales séparées par des gouttières blanches, c'est la galerie d'un CMS. Une série
+  tient aussi par UN étalonnage commun (Williams : toute la série en nuit bleue) ; chez nous, le duotone. Captures :
+  veille/planche_akkodis.jpg, planchem_akkodis.jpg, planche_williams.jpg, planchem_tp.jpg du scratchpad du 01/12.
+
 - **27/11, le premier écran sur téléphone ne s'arrête pas sur un vide** (veille, 8 sites en 390) : chez Baltic, Manthey
   et Tony Kart le hero mobile est plus court que l'écran (Baltic le fixe à 571 px, `h-[571px] md:h-screen`) et la section
   suivante entre, titre lisible. Règle maison qui en sort : un premier écran mobile se ferme soit par la section suivante qui
