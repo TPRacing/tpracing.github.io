@@ -153,6 +153,14 @@
     @media (min-width: 901px) {
       /* le texte s'arrête 48 px avant le pied de l'arête (54vw) */
       .contact-tete .contenu > h1, .contact-tete .contenu > .lead { max-width: calc(54vw - max(6vw, 50vw - 590px) - 48px); }
+      /* (02/12, audit des largeurs) « votre projet » est insécable et mesure 14,2 em : de 920
+         à 1320 px il sortait de sa colonne et son T touchait le liseré or vers 1000 px. Le
+         titre, plus haut que le pied de l'arête, gagne la moitié du recul (--k / 2 = 4,5vw)
+         et son corps se plafonne pour que la ligne la plus longue tienne dans cette largeur. */
+      .contact-tete .contenu > h1 {
+        max-width: calc(58.5vw - max(6vw, 50vw - 590px) - 48px);
+        font-size: min(clamp(1.7rem, 3.6vw, 2.6rem), calc((58.5vw - max(6vw, 50vw - 590px) - 48px) / 14.4));
+      }
     }
     @media (max-width: 900px) {
       .contact-tete { padding-bottom: 0; }
@@ -336,7 +344,7 @@
   <header class="contact-tete">
     <div class="contenu">
       <h1><span class="hl">Parlons de</span> <span class="hl">votre projet</span></h1>
-      <p class="lead">Partenariat, presse ou simple question : l'association répond par email et sur LinkedIn. Un dossier de partenariat détaillé est disponible sur demande.</p>
+      <p class="lead">Partenariat, presse ou simple question&nbsp;: l'association répond par email et sur LinkedIn. Un dossier de partenariat détaillé est disponible sur demande.</p>
     </div>
     <div class="tete-photo">
       <picture>
@@ -356,19 +364,19 @@
       <div class="frame contact-une rvl">
         <div class="contact-carte">
           <h2>Par email</h2>
-          <p>Le canal des dossiers et des demandes détaillées : partenariat, presse, organisation. Écrivez-nous, on vous répond.</p>
+          <p>Le canal des dossiers et des demandes détaillées&nbsp;: partenariat, presse, organisation. Écrivez-nous, on vous répond.</p>
           <a class="contact-adresse" href="mailto:contact.tpracing@gmail.com">contact.tpracing<wbr>@gmail.com</a>
         </div>
       </div>
       <div class="contact-carte rvl" data-d="1">
         <h2>Sur LinkedIn</h2>
-        <p>La page de l'association : l'actualité du projet côté partenaires, et la messagerie où la réponse est la plus rapide.</p>
+        <p>La page de l'association&nbsp;: l'actualité du projet côté partenaires, et la messagerie où la réponse est la plus rapide.</p>
         <a class="btn btn-or" href="https://www.linkedin.com/company/tpracing/" target="_blank" rel="noopener">Page de l'association<svg class="fl" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.6 10.4 9.5 2.5"/><path d="M3.9 1.5h6.6v6.6"/></svg></a>
         <span class="note">Réponse la plus rapide</span>
       </div>
       <div class="contact-carte rvl" data-d="2">
         <h2>Sur les réseaux</h2>
-        <p>Le projet se suit au quotidien sur les comptes du pilote : coulisses, roulages et courses en images.</p>
+        <p>Le projet se suit au quotidien sur les comptes du pilote&nbsp;: coulisses, roulages et courses en images.</p>
         <a class="btn btn-marine" href="https://www.instagram.com/thomaspaponeracing" target="_blank" rel="noopener">@thomaspapone<wbr>racing<svg class="fl" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.6 10.4 9.5 2.5"/><path d="M3.9 1.5h6.6v6.6"/></svg></a>
         <span class="note">Instagram / TikTok / YouTube / Twitch</span>
       </div>
@@ -376,14 +384,14 @@
 
     <!-- ===== CTA PARTENAIRE ===== -->
     <div class="contact-cta rvl">
-      <p>Envie d'écrire la suite avec nous ?</p>
+      <p>Envie d'écrire la suite avec nous&nbsp;?</p>
       <div class="actions">
         <a class="btn btn-or" href="mailto:contact.tpracing@gmail.com?subject=Partenariat%20TPRacing" aria-label="Devenir partenaire, nous écrire par email">Devenir partenaire</a>
         <a class="btn btn-blanc" href="./#partenaires">Voir nos partenaires</a>
       </div>
     </div>
 
-    <p class="contact-info">TPRACING, association loi 1901 basée à Lapeyrouse (Ain). Détails et politique de confidentialité : <a href="mentions-legales.html">mentions légales</a>.</p>
+    <p class="contact-info">TPRACING, association loi 1901 basée à Lapeyrouse (Ain). Détails et politique de confidentialité&nbsp;: <a href="mentions-legales.html">mentions légales</a>.</p>
   </div>
 
   </main>
