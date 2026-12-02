@@ -1053,6 +1053,23 @@ garde son panneau Usercentrics malgré la neutralisation et assombrit toute la p
 - [ ] Mesuré et laissé : padding de carte 30/26 sur contact contre 26/24 sur l'accueil. 4 px,
       et les deux familles ne se voient jamais dans le même écran.
 
+### Constats de l'audit RENDU À TOUTES LES LARGEURS n°3 du 02/12 (5 pages x 41 largeurs, 320 à 1680 tous les 40 px)
+
+- [x] **contact.html, titre hors de sa colonne de 901 à 1320 px**, T de « projet » sur le liseré or vers 1000 px.
+      Corrigé le 02/12 (commit 0c92460) : `max-width` et corps du h1 calculés sur la même largeur (voir Journal).
+- [x] **20 espaces sécables avant « : ? ! » sur les 5 pages** (lignes commençant par « : » à 1000 px sur
+      contact.html). Corrigé le 02/12 : `&nbsp;`. À tenir pour tout texte ajouté (la routine feed Insta comprise).
+- [ ] **pilote.html « Les derniers posts » (SECTION INTERDITE à cette routine, pour `maj-feed-insta-site` ou Thomas)** :
+      sous 721 px la grille passe à 2 colonnes, les 3 posts font 2 + 1 et le 3e reste seul avec une case vide à sa
+      droite, puis « Tout voir » s'étire en bandeau (règle `max-width: 720px` qui donne `grid-column: 1 / -1` à la
+      tuile quelle que soit sa place). Touche tous les téléphones. Correctif prêt, non appliqué : dans ce media query,
+      remplacer la règle de `.insta-plus` par `.insta-grid .insta-plus:nth-child(2n) { grid-column: auto;
+      aspect-ratio: 4 / 5; padding: 26px; }` et `.insta-grid .insta-plus:nth-child(2n + 1) { grid-column: 1 / -1;
+      aspect-ratio: auto; }` : avec 3 posts, la tuile devient la 4e case d'un carré 2 x 2 (même logique que la règle
+      `3n + 1` du desktop) ; vérifier que « @thomaspaponeracing » (`nowrap`) tient dans 131 px à 320.
+- Laissés : décors géants rognés (404, mentions, bandeaux de fin), liens dans le texte de 19-20 px de haut
+  (exception « en ligne » de 2.5.8). 0 erreur console, 0 débordement de page sur les 205 mesures.
+
 ### Constats de l'audit QUALITÉ VISUELLE n°4 du 28/11 (5 pages x 1280 et 390 en DPR 2, 75 vues, 22 fichiers image neufs depuis le 03/11)
 
 - [x] **Pied sur téléphone : un lien orphelin, différent selon la page** (« Contact » seul sur l'accueil, « Partenaires » seul
@@ -1474,6 +1491,31 @@ une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se v
 
 ## Journal
 
+- 2026-12-02 ter (routine, AXE B : audit, dimension **RENDU À TOUTES LES LARGEURS**, n°3, pas auditée depuis le 02/11 ;
+  les jours précédents : C le 01/12, B le 30/11 ; choisie parce que le bug du mur des partenaires signalé par Thomas
+  le jour même, 901-1279 px, était passé entre les 11 largeurs de l'audit n°2). Commit 0c92460, EN LIGNE (build
+  `built`, marqueurs vus en prod). **Méthode durcie** : balayage tous les 40 px de 320 à 1680 + 375/390/414/768/1024/
+  1366/1440 = 41 largeurs x 5 pages (205 mesures, ~8 s chacune en 3 process parallèles) ; NOUVEAU contrôle « enfant
+  qui sort de sa boîte visible » (img, svg, texte dont le parent a fond, bordure ou clip-path et le dépasse de plus de
+  2 px, parents `inline`/`contents` exclus), celui qui aurait attrapé le mur des partenaires ; plus débordement réel
+  (rect rogné par les ancêtres qui coupent), texte coupé, texte à moins de 12 px d'un bord, chevauchement de lignes de
+  texte, cibles tactiles, console. Puis captures écran par écran (scroll réel, pas de pleine page : elle vide les
+  sections animées) à 680 et 1000 px, les deux largeurs jamais regardées. **Trouvé et corrigé** : (1) contact.html, le
+  titre « Parlons de / votre projet » (« votre projet » insécable = 14,2 em) sortait de sa colonne de 901 à 1320 px
+  (jusqu'à 80 px) et son T touchait le liseré or de la photo vers 1000 px ; le h1 gagne la moitié du recul de l'arête
+  (4,5vw, il est plus haut que le pied) et son corps se plafonne à `(largeur dispo) / 14,4` : 33 px au lieu de 36 à
+  1000, inchangé dès 1240 (41,6 px) ; vérifié 41 largeurs, 0 sortie, capture regardée à 920/1000/1160. (2) **20 espaces
+  sécables avant « : ? ! »** sur les 5 pages (contact 6, mentions 7, accueil 3, pilote 3, 404 1) : à 1000 px deux
+  lignes de contact.html COMMENÇAIENT par « : » ; passées en `&nbsp;` (convention déjà employée 7 fois sur l'accueil),
+  par script limité au texte hors balises, `<script>`, `<style>` et commentaires (attributs alt et JSON-LD intacts).
+  Mentions légales : les 3 dates au 02/12 (règle du 22/11, même pour un changement typographique). **Réfutés / laissés** :
+  rognages de `.hero-404`, `.section.depart`, `.legal-tete`, `#contact` et `.cta-final-s` (décor géant voulu, déjà
+  réfutés le 02/11) ; liens inline de 19-20 px de haut dans le texte (exception « en ligne » du critère 2.5.8) ;
+  `a.titre.couvre` 24 px (lien étiré, réfuté le 02/11). Accueil et pilote : 0 constat automatique sur 82 mesures,
+  rien à redire à 680 et 1000. **Reporté (section interdite à cette routine)** : sur pilote.html, « Les derniers
+  posts » laisse le 3e post SEUL sur sa rangée avec une case vide à droite sous 721 px, donc sur TOUS les téléphones
+  (voir constats, correctif prêt). SEO : `lastmod` de contact.html et mentions-legales.html au 02/12 ; titres, h1 et
+  JSON-LD inchangés ; les insécables ne changent rien à l'indexation. Prochain run : A ou C.
 - 2026-12-02 (hors routine, demande de Thomas, capture Safari fenêtre réduite : « les logos ne se réduisent pas avec »,
   commit c78bdfd). Mur des partenaires mesuré de 320 à 1680 : entre 901 et 1279 px les cases tombaient à 80-126 px mais les
   logos gardaient 112 px fixes (débordement jusqu'à 48 px sur la case voisine et sur l'emblème), et 7 px à 320. Corrigé :

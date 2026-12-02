@@ -1157,3 +1157,14 @@ motivés valent autant que les idées retenues, ils empêchent de re-proposer).
   cassait « présentes à / chaque saison » en 390 ; chaque moitié est maintenant insécable (`white-space: nowrap`), la
   coupure tombe au slash, tenue jusqu'à 320. Même logique dans le texte : « Lapeyrouse, France » insécable au pied.
   Captures : z1.png, z2.png (avant), z5.png (après) du scratchpad.
+
+- 2026-12-02 (audit des largeurs n°3, axe B) : **un titre ne touche jamais le liseré or : il se dimensionne sur sa
+  ligne la plus longue, pas sur la largeur de l'écran.** Sur contact.html, « votre projet » (insécable, 14,2 em en
+  Korataki) gardait un corps en `3.6vw` pendant que sa colonne rétrécissait devant l'arête biaise de la photo : de 901
+  à 1320 px il en sortait, et vers 1000 px son T mordait le liseré. Le liseré est une ARÊTE, une limite franche
+  entre le texte et l'image ; un texte qui la chevauche la transforme en accident. Règle : un titre posé à côté d'une
+  photo à arête biaise a un corps `min(corps voulu, largeur dispo / longueur en em de sa plus longue ligne)`, et
+  peut profiter du recul de l'arête à sa hauteur (ici la moitié de `--k`), jamais de plus. Corollaire typographique,
+  **la ponctuation haute française tient à son mot** : « : ? ! » toujours précédés d'une insécable, une ligne ne
+  commence jamais par un deux-points (vu à 1000 px sur deux blocs de contact.html). Captures : rl/cap/contact_1000_top.png
+  (avant), rl/cap2/planche.png (après, 920/1000/1160) du scratchpad.
