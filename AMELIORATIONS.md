@@ -1481,6 +1481,9 @@ une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se v
   `clamp(10px, 1.25vw, 16px)`, colonne centrale en `clamp(200px, 26.5vw, 340px)` (elle restait à 340 px et écrasait les
   cases : 97 px au lieu de 80 à 901). Inchangé dès 1280. Vérifié 14 largeurs : 0 logo ni bouton hors de sa case ; avant/après
   regardé à 1000 et 1200 ; en prod : build `built`, marqueur vu. SEO : `lastmod` de l'accueil au 02/12, rien d'autre.
+- 2026-12-02 bis (demande de Thomas : « enlève cette info inutile ») : « 4 présentes à chaque saison » retiré de la ligne
+  de fidélité du mur ; reste « 18 entreprises depuis 2022 ». Regardé en 1280 et 390. SEO : aucun impact (chiffre absent
+  du JSON-LD et de llms.txt).
 
 - 2026-12-01 (routine, AXE C : veille par captures, angle neuf **LA GALERIE**, comment un site de course montre une série
   de photos ; derniers axes B 30/11, A 29/11, B 28/11). T7 NON monté → clone du scratchpad (le T7 aura des commits de
