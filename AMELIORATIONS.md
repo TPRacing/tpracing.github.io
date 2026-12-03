@@ -107,6 +107,51 @@ charte stricte, jamais de tiret décoratif, site léger. Cocher + consigner au J
 - [ ] Écarté le jour même : l'email en grande case sur deux rangées à gauche (1,3fr / 1fr). Regardé à 1280 : 280 px de
       blanc plat au milieu de la carte, la « plaque sur fond vide » de la liste des interdits.
 
+### Idées de la veille 03/12 (angle neuf : LE FOCUS CLAVIER, ce qu'un site de course montre quand on le parcourt à la touche Tab)
+
+Sites regardés en 1280 (3 vues) et 390 (3 vues), PUIS parcours Tab de 6 à 7 éléments en 1280 avec capture zoomée
+(DPR 2) de chaque élément focalisé et relevé des styles calculés (`outline`, `outline-offset`, `box-shadow`, fond) :
+mclaren.com/racing, williamsf1.com, birelart.com, tonykart.com, manthey-racing.de, ming.watch, lusion.co, et hors
+sport gov.uk (la référence d'accessibilité). Même parcours sur les 5 pages de TPRacing (146 éléments). Angle jamais
+benchmarké : les audits d'accessibilité vérifiaient que le focus EXISTE, aucun ne l'avait regardé comme un objet de DA.
+
+Ce qu'on a VU :
+- **Seuls 2 sites sur 8 dessinent leur focus.** McLaren : contour papaya 2 px décalé de 4 px (`outline: auto 2px
+  rgb(255,128,0); outline-offset: 4px`), qui suit l'arrondi du lien ; c'est la couleur de marque qui signe l'état.
+  GOV.UK : le focus n'est PAS un contour mais un changement de matière DANS l'élément, aplat jaune + barre noire
+  dessous (`background: #fd0; box-shadow: 0 -2px #fd0, 0 4px #0b0c0c; outline: 3px solid transparent`, l'outline
+  transparent ne servant qu'en contraste forcé).
+- Williams : filet turquoise de 1 px, presque invisible sur leur marine. MING, Manthey, Tony Kart : anneau bleu par
+  défaut du navigateur, hors charte (MING ressort en double bleu et blanc sur ses capitales noires). Birel : le focus
+  n'est que le gris de survol de son méga-menu. Lusion (studio primé) : `outline: 0` partout, AUCUN focus visible,
+  contre-exemple net.
+- Chez TPRacing : l'anneau deux tons (marine + or) est cohérent sur les liens, les logos du mur, les réseaux (aplat or,
+  la logique GOV.UK). MAIS les **boutons biseautés** portaient un anneau marine 3 px collé à leur bord, à l'intérieur
+  (le `clip-path` rogne tout ce qui sort) : sur un fond sombre, il se fondait dans le fond et le bouton semblait juste
+  rétrécir de 3 px (capture avant/après regardée : btn-cmp.png du scratchpad), et l'anneau rectangulaire disparaissait
+  le long des deux coins coupés. 8 boutons or sur 11 sont posés sur du sombre.
+
+- [x] **Le focus d'un bouton biseauté est un liseré intérieur qui reprend sa silhouette.** FAIT le 03/12 (commit
+      f4cea42) : `.btn::before` en `inset: 4px`, fond marine profond (or sur `.btn-marine`), découpé par un polygone
+      évidé `polygon(evenodd, …)` (contour extérieur à biseaux de 10 px, contour intérieur 2 px plus loin à biseaux de
+      11 px), `opacity` 0 → 1 au `:focus-visible` ; outline transparent décalé de -8 px pour le contraste forcé. Le
+      liseré reste DANS l'aplat, donc lisible sur clair comme sur sombre, et suit les deux coins coupés. Vérifié sur les
+      11 boutons des 4 pages qui en ont, en 1280 et 375, 0 erreur console. Pourquoi c'est TPRacing : c'est le carré
+      biseauté de la marque redessiné en filet, la même figure que le bouton, pas un anneau générique ; et c'est la
+      leçon GOV.UK (le focus change la matière de l'objet) dite avec notre vocabulaire.
+- [ ] **`nav .nav-cta` garde l'anneau intérieur collé au bord** : il est posé sur la plaque blanche de la nav, donc
+      lisible, et il n'est pas biseauté. Laissé tel quel ; à reprendre seulement si le bouton de nav prend un jour le biseau.
+- Écartée : **le contour en couleur de marque décalé (McLaren)** pour les liens. Nos liens ont déjà l'anneau deux tons
+  qui fait la même chose avec la règle logo de la charte (sombre sur clair, or sur sombre) ; le passer en or seul le
+  rendrait invisible sur le blanc cassé (constat du 15/07). Rien à importer.
+- Écartée : **la flèche ↗ qui déborde de l'anneau** sur « Partie 1 / Partie 2 » et « LinkedIn » (elle glisse de 3 px
+  au focus et sa pointe franchit le contour). Regardée au zoom x2 : elle se lit comme une flèche qui sort du cadre,
+  cohérente avec son sens ; pas un accident à corriger.
+
+Morts ce jour : premapowerteam.com (`ERR_SSL_PROTOCOL_ERROR`), manthey.com (délai dépassé, le site est
+manthey-racing.de) ; birelart.com rend une page blanche en 390 headless ; ming.watch ne défile pas en 390 (conteneur
+de défilement interne).
+
 ### Idées de la veille 01/12 (angle neuf : LA GALERIE, comment un site de course montre une SÉRIE de photos)
 
 Sites regardés en 1280 (3 vues) et 390 (3 vues) : williamsf1.com (article « In Photos: Our gallery from Qatar »),
@@ -1491,6 +1536,19 @@ une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se v
 
 ## Journal
 
+- 2026-12-03 (routine, AXE C : veille par captures, angle neuf **LE FOCUS CLAVIER** ; les jours précédents : B le 02/12,
+  C le 01/12, B le 30/11 ; choisi parce que les audits d'accessibilité vérifiaient que le focus existe sans jamais le
+  regarder comme un objet de DA). Commit f4cea42. 8 sites en 1280 et 390 (3 vues chacun) puis parcours Tab avec
+  captures zoomées et styles calculés : seuls McLaren (contour papaya décalé de 4 px) et GOV.UK (aplat jaune + barre
+  noire DANS l'élément) dessinent leur focus ; Williams 1 px quasi invisible, MING/Manthey/Tony Kart anneau bleu par
+  défaut, Birel gris de survol, Lusion aucun focus. Même parcours sur les 5 pages de TPRacing (146 éléments, 0 erreur
+  console). **Trouvé et corrigé** : les boutons biseautés avaient un anneau marine collé au bord qui, sur fond sombre
+  (8 boutons sur 11), se fondait dans le fond (le bouton semblait rétrécir de 3 px) et s'interrompait aux coins coupés.
+  Remplacé par un liseré intérieur biseauté de 2 px à 4 px du bord (`::before` + polygone évidé), marine sur or et
+  blanc cassé, or sur marine ; vérifié sur les 11 boutons en 1280 et 375. **Écartés** : contour de marque à la McLaren
+  (notre anneau deux tons le fait déjà), flèche ↗ qui franchit l'anneau (lue comme voulue). Laissé : `nav .nav-cta`
+  (sur plaque blanche, lisible). DA enrichie (entrée du 03/12). SEO : RAS, changement purement CSS, titres, JSON-LD et
+  sitemap inchangés (pas de `lastmod` à bouger, aucun texte modifié). Prochain run : A ou B.
 - 2026-12-02 ter (routine, AXE B : audit, dimension **RENDU À TOUTES LES LARGEURS**, n°3, pas auditée depuis le 02/11 ;
   les jours précédents : C le 01/12, B le 30/11 ; choisie parce que le bug du mur des partenaires signalé par Thomas
   le jour même, 901-1279 px, était passé entre les 11 largeurs de l'audit n°2). Commit 0c92460, EN LIGNE (build

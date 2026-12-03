@@ -1168,3 +1168,14 @@ motivés valent autant que les idées retenues, ils empêchent de re-proposer).
   **la ponctuation haute française tient à son mot** : « : ? ! » toujours précédés d'une insécable, une ligne ne
   commence jamais par un deux-points (vu à 1000 px sur deux blocs de contact.html). Captures : rl/cap/contact_1000_top.png
   (avant), rl/cap2/planche.png (après, 920/1000/1160) du scratchpad.
+
+- 2026-12-03 (veille LE FOCUS CLAVIER, axe C) : **l'état de focus d'un objet de la marque reprend la silhouette de
+  l'objet, et se dessine DANS sa matière.** Un bouton biseauté ne prend pas un anneau rectangulaire collé à son bord
+  (rogné par le `clip-path`, il se confond avec un fond sombre et s'arrête aux coins coupés) : il prend un liseré
+  intérieur de 2 px, à 4 px du bord, biseaux compris, marine sur l'or et le blanc cassé, or sur le marine. Même figure
+  que le bouton, redite en filet. Source : gov.uk (le focus change la matière de l'élément, aplat + barre, au lieu d'un
+  contour) et, en négatif, lusion.co (studio primé, aucun focus visible) et l'anneau bleu par défaut de MING, Manthey
+  et Tony Kart (une couleur étrangère qui entre dans la page au premier Tab). Interdit corollaire : **jamais l'anneau
+  bleu du navigateur ni `outline: none` sans remplaçant.** Captures : veille/btn-cmp.png (avant), veille/btn-cmp2.png
+  et veille/pl-btn.png (après, 11 boutons en 1280 et 375), veille/pl-focus-*.png (les 8 sites) du scratchpad.
+
