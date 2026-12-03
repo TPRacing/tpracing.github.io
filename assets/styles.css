@@ -962,11 +962,32 @@ nav.solide :focus-visible {
 /* Les boutons sont détourés au clip-path, qui rogne outline et ombre portée :
    anneau posé à l'intérieur du bouton. Les deux variantes (or, blanc cassé) ont
    un fond clair, l'anneau marine se détache sur les deux. */
-.btn:focus-visible,
 nav .nav-cta:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 3px var(--marine-deep);
 }
+/* Bouton biseauté (03/12) : l'anneau collé au bord se confondait avec un fond
+   sombre (le bouton semblait rétrécir de 3 px) et s'interrompait aux deux coins
+   coupés. Le focus devient un liseré intérieur qui reprend la silhouette du
+   bouton, biseaux compris, posé à 4 px du bord : il reste dans l'aplat, donc
+   lisible quel que soit le fond. Polygone évidé (evenodd) : contour extérieur
+   puis intérieur, 2 px d'épaisseur. L'outline transparent ne sert qu'en mode
+   contraste forcé, où il redevient visible. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  background: var(--btn-filet, var(--marine-deep));
+  clip-path: polygon(evenodd,
+    0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px), 0 0,
+    2px 2px, 2px calc(100% - 11px), 11px calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 11px, calc(100% - 11px) 2px, 2px 2px);
+  opacity: 0;
+}
+.btn-marine { --btn-filet: var(--or); }
+.btn:focus-visible { outline: 3px solid transparent; outline-offset: -8px; box-shadow: none; }
+.btn:focus-visible::before { opacity: 1; }
 
 /* ---------- Accessibilité mouvement ---------- */
 @media (prefers-reduced-motion: reduce) {
