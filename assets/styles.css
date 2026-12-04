@@ -29,6 +29,20 @@
   font-weight: 400 700;
   font-display: swap;
 }
+/* Secours calé sur Inter (04/12, audit perf) : Arial agrandi et réglé sur les métriques
+   d'Inter (largeur mesurée dans Chrome sur les paragraphes des 4 pages : Inter = Arial x 1,062 ; ascendantes et descendantes de la
+   police), pour que l'échange de police ne change plus le nombre de lignes. Avant :
+   sur téléphone en 4G, le paragraphe du hero passait de 3 à 4 lignes à l'arrivée
+   d'Inter et poussait boutons et montage de 27 px (CLS 0,046). Arimo et Liberation
+   Sans ont les mêmes chasses qu'Arial (Linux, ChromeOS). */
+@font-face {
+  font-family: 'Inter secours';
+  src: local('Arial'), local('ArialMT'), local('Arimo'), local('Liberation Sans');
+  size-adjust: 106.2%;
+  ascent-override: 91.22%;
+  descent-override: 22.71%;
+  line-gap-override: 0%;
+}
 
 :root {
   --marine: #1E2635;
@@ -41,7 +55,7 @@
   --gris: #57617a;
   --f-titre: 'Korataki', 'Arial Black', sans-serif;
   --f-label: 'Bebas Neue Pro', 'Arial Narrow', sans-serif;
-  --f-texte: 'Inter', Arial, sans-serif;
+  --f-texte: 'Inter', 'Inter secours', Arial, sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
