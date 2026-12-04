@@ -107,6 +107,10 @@ charte stricte, jamais de tiret décoratif, site léger. Cocher + consigner au J
 - [ ] Écarté le jour même : l'email en grande case sur deux rangées à gauche (1,3fr / 1fr). Regardé à 1280 : 280 px de
       blanc plat au milieu de la carte, la « plaque sur fond vide » de la liste des interdits.
 
+- [x] **Police de secours calée sur Inter** (audit perf du 04/12) : l'échange Arial → Inter changeait le nombre de lignes
+      de 51 blocs sur 502 et faisait sauter le hero mobile de 27 px (CLS 0,046). `@font-face 'Inter secours'` (local Arial,
+      size-adjust 106.2 %, ascent 91.22 %, descent 22.71 %) : 5 blocs sur 502, CLS 0 en prod. FAIT le 04/12 (cd5e6a7).
+
 ### Idées de la veille 03/12 (angle neuf : LE FOCUS CLAVIER, ce qu'un site de course montre quand on le parcourt à la touche Tab)
 
 Sites regardés en 1280 (3 vues) et 390 (3 vues), PUIS parcours Tab de 6 à 7 éléments en 1280 avec capture zoomée
@@ -1536,6 +1540,29 @@ une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se v
 
 ## Journal
 
+- 2026-12-04 (routine, AXE B : audit, dimension **PERF ET POIDS RÉELS**, la plus ancienne de la rotation (06/11) ; les
+  jours précédents : C le 03/12, B le 02/12 ; backlog A toujours sans item disponible sans Thomas). Commit cd5e6a7, EN
+  LIGNE (build `built`, « Inter secours » lu dans le CSS de prod). T7 non monté : clone du scratchpad, ⚠️ le T7 a au moins
+  2 commits de retard, `git pull` à son retour. PageSpeed Insights refusé (quota anonyme du jour épuisé, 429) → labo
+  maison sur la PROD : Playwright + Chrome, mobile 390 DPR 2 en 4G lente (150 ms, 1,6 Mb/s) et CPU x4, desktop 1350 sans
+  bridage, 5 pages, chargement puis défilement complet. **Mesures** : mobile LCP accueil 3,06 s avec intro (1,30 s sans),
+  pilote 1,74 s, contact 1,25 s, mentions 1,13 s, 404 1,38 s ; desktop LCP 0,28 à 0,45 s sauf l'accueil, 2,5 s, qui est
+  l'intro des 5 feux (l'image de la voiture n'apparaît qu'après le départ ; sans intro 0,21 s) : VOULU, intro aimée, pas
+  touché. Poids au premier écran : accueil 289 Ko mobile / 345 Ko desktop, pilote 264 / 350, pages légères 134 à 180 Ko ;
+  après défilement complet : accueil 547 / 539 Ko, pilote 835 Ko / 1 Mo (frise et posts Insta, déjà calibrés le 06/11).
+  TBT faible (≤ 191 ms en CPU x4, 0 en desktop). Requête sans URL de ~25 Ko sur les pages légères en mobile = le
+  préchargement de l'accueil par les Speculation Rules : voulu. **Trouvé et corrigé : CLS 0,046 sur l'accueil mobile.**
+  Tracé à 50 ms près : à l'arrivée d'Inter (~1,5 s), le paragraphe du hero passe de 3 à 4 lignes et pousse boutons et
+  montage de 27 px. Corrigé par une police de secours `Inter secours` = Arial (ou Arimo/Liberation Sans) avec
+  `size-adjust: 106.2%` (rapport de largeur mesuré dans Chrome sur les paragraphes des 4 pages, 1,062), `ascent-override
+  91.22%`, `descent-override 22.71%`, `line-gap-override 0%` (métriques typo d'Inter). Contrôle sur 502 blocs de texte x 9
+  largeurs (320 à 1440), chaque bloc cloné sur place en Inter, Arial et secours : 51 changeaient de nombre de lignes avec
+  Arial, 5 avec le secours (longs paragraphes de mentions et contact à 320-390, coupure au pixel près). Prod après : CLS 0
+  sur l'accueil mobile, avec et sans intro. **Fausse piste écartée** : bloquer les .woff2 pour simuler le secours ne
+  prouve rien sur ce Mac, Inter y est INSTALLÉ (~/Library/Fonts) et Chrome le prend quand le @font-face échoue. Non
+  fait : secours calés pour Korataki (Arial Black x 1,60, absurde en hauteur) et Bebas (Arial Narrow x 0,69) : aucun saut
+  mesuré sur les titres, rien à corriger. SEO : RAS, changement purement CSS (titres, JSON-LD, sitemap inchangés) ; le
+  CLS fait partie des Core Web Vitals, gain à relire dans Search Console à la passe SEO de la semaine. Prochain run : A ou C.
 - 2026-12-03 (routine, AXE C : veille par captures, angle neuf **LE FOCUS CLAVIER** ; les jours précédents : B le 02/12,
   C le 01/12, B le 30/11 ; choisi parce que les audits d'accessibilité vérifiaient que le focus existe sans jamais le
   regarder comme un objet de DA). Commit f4cea42. 8 sites en 1280 et 390 (3 vues chacun) puis parcours Tab avec
