@@ -255,6 +255,16 @@ motivés valent autant que les idées retenues, ils empêchent de re-proposer).
 
 ## 5. Journal de DA (une entrée par jour qui touche au design, avec sources)
 
+- **06/12, tant que la barre tient, rien ne se replie** (veille LE MENU SUR TÉLÉPHONE, captures 390 menus ouverts de
+  mclaren.com/racing, astonmartinf1.com/en-GB, manthey-racing.de/en, tonykart.com) : les quatre ouvrent le même tiroir,
+  une liste en police de texte sur fond plein ou flouté, la moitié de l'écran vide, et l'appel à l'action caché derrière
+  les trois traits. Règle maison qui en sort : la navigation de TPRacing reste une plaque biseautée où tout se voit (logo,
+  liens en Bebas, bloc or « Devenir partenaire »), et un menu repliable n'existe que si les destinations ne tiennent plus.
+  Si ce jour vient, le tiroir parle la langue maison (fond marine à grain, liens en Korataki, coin biseauté, bloc or
+  conservé) et JAMAIS la liste nue ni la photo floutée (glassmorphism). Ce que McLaren confirme : le coin coupé
+  (`clip-path` à un biseau de 18 px) est un code partagé du sport auto, le nôtre est à sa place. Captures :
+  menu/K_mclaren.jpg, S_aston.jpg, K_manthey.jpg, TP_nav.png du scratchpad du 05/12.
+
 - **01/12, une série de photos se lit comme un damier** (veille LA GALERIE, captures 1280 et 390 de
   akkodis-asp-team.com/fr/medias-photos-et-videos.php, williamsf1.com « In Photos » Qatar, magnumphotos.com,
   pierregasly.com/collections/the-gallery) : quand plusieurs photos se côtoient, elles se posent bord à bord, SANS gouttière

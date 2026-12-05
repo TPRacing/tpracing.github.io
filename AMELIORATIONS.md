@@ -111,6 +111,41 @@ charte stricte, jamais de tiret décoratif, site léger. Cocher + consigner au J
       de 51 blocs sur 502 et faisait sauter le hero mobile de 27 px (CLS 0,046). `@font-face 'Inter secours'` (local Arial,
       size-adjust 106.2 %, ascent 91.22 %, descent 22.71 %) : 5 blocs sur 502, CLS 0 en prod. FAIT le 04/12 (cd5e6a7).
 
+### Idées de la veille 06/12 (angle neuf : LE MENU SUR TÉLÉPHONE, ce qu'un site de course montre quand on ouvre sa navigation en 390)
+
+Sites regardés en 1280 (haut + milieu) et en 390 (haut, menu ouvert à 250 ms puis à 1,7 s, puis menu défilé), le
+bouton du menu cliqué à ses coordonnées : mclaren.com/racing, astonmartinf1.com/en-GB, manthey-racing.de/en, tonykart.com,
+plus birelart.com et williamsf1.com en 390 (haut seulement). Puis la barre de TPRacing sur les 5 pages en 320 et 390, en
+haut de page et après défilement. Angle jamais benchmarké : TPRacing n'a PAS de menu repliable, aucun jour de veille n'avait
+vérifié si c'était un manque.
+
+Ce qu'on a VU :
+- **Les 6 sites cachent leur navigation derrière un bouton à trois traits**, et le tiroir ouvert est partout le même
+  objet : une liste de 7 à 10 mots en police de texte, alignée à gauche, sur fond plein, la moitié basse de l'écran vide.
+  Manthey : plein écran blanc, liste DIN fine, et la flèche rouge du carrousel de la page qui passe PAR-DESSUS le tiroir
+  (défaut de z-index). Aston Martin : la photo du hero floutée derrière la liste (`backdrop-filter: blur(22.5px)` sur
+  `rgba(0,0,0,.35)`, classe `global-header__backdrop`), soit le glassmorphism de nos interdits. Tony Kart : voile sombre
+  et sablier, le tiroir ne s'ouvre pas dans le temps de la capture. McLaren : tiroir blanc, 7 entrées à flèches, et la
+  seule trace de marque est EN BAS : deux plaques à coin coupé (« Racing Club » papaya, « Gift » gris), mécanisme
+  `chamfer-lg` = `clip-path: polygon(calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%)`, un seul coin biseauté de 18 px.
+- **Aucun tiroir ne garde l'appel à l'action visible** une fois fermé : en 390, le seul geste qui compte (rejoindre,
+  acheter) est à deux touches de distance, et un visiteur ne voit en arrivant que logo + trois traits.
+- **TPRacing, 5 pages x 320 et 390** : la plaque blanche biseautée garde logo, « Le pilote », « Contact » et le bloc or
+  « Devenir partenaire » TOUJOURS visibles (cibles 36 à 60 px de haut à 320, aucune sortie de cadre), le soulignement or
+  marque la page courante sur pilote.html et contact.html. Rien n'est caché sauf les deux ancres internes de l'accueil
+  (L'association, Le projet Caterham), qu'on atteint en défilant. Le site a 4 destinations : la barre entière TIENT.
+
+Décision :
+- [ ] Écarté avec motif : un menu repliable (« burger ») en mobile. Il cacherait l'appel « Devenir partenaire », que
+      la barre actuelle montre en permanence, pour ranger 4 liens qui tiennent déjà ; et le tiroir ouvert vu chez les 6 sites
+      est l'objet le plus générique du web (liste en police de texte sur fond vide). Ne se reposera que si le site dépasse
+      5 destinations, et alors le tiroir devra parler la langue maison (voir DA, entrée du 06/12).
+- [ ] Écarté avec motif : la photo floutée derrière un menu (Aston Martin). Glassmorphism, interdit nommé de la DA.
+- [ ] Écarté avec motif : les plaques à coin coupé de McLaren. Rien à importer, c'est déjà notre bouton biseauté
+      (`.btn`, bloc or de la nav) ; le constat confirme que le biseau est un code partagé du sport auto, à garder.
+- Morts ou non capturés ce jour : aimeleondore.com et lusion.co (aucune capture produite, coupure réseau pendant le run
+  puis délai dépassé), porsche.com motorsport (coupure réseau), birelart.com en 390 (bandeau cookies sans refus).
+
 ### Idées de la veille 03/12 (angle neuf : LE FOCUS CLAVIER, ce qu'un site de course montre quand on le parcourt à la touche Tab)
 
 Sites regardés en 1280 (3 vues) et 390 (3 vues), PUIS parcours Tab de 6 à 7 éléments en 1280 avec capture zoomée
@@ -1539,6 +1574,18 @@ par `mask` (le masque ne compte pas dans l'intersection) ou observer un parent. 
 une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se vérifie par `complete/naturalWidth`.
 
 ## Journal
+
+- 2026-12-06 (routine, AXE C : veille par captures, angle neuf **LE MENU SUR TÉLÉPHONE** ; les jours précédents : B le
+  04/12, C le 03/12, B le 02/12 ; backlog A toujours sans item disponible sans Thomas). Run commencé le 05/12 sur un clone
+  du scratchpad (T7 absent), repris le 06/12 après une coupure réseau, T7 revenu entre-temps : `git pull` fait sur le T7
+  (il avait 1 commit de retard), journal écrit et poussé depuis le T7. 6 sites en 390 (4 menus ouverts au clic, à 250 ms
+  et 1,7 s) et 4 en 1280, puis la barre de TPRacing sur les 5 pages en 320 et 390. Constat : les 6 sites cachent tout
+  derrière trois traits et ouvrent le même tiroir générique (liste en police de texte, moitié d'écran vide), Aston Martin
+  y ajoute une photo floutée (glassmorphism), Manthey laisse passer la flèche de son carrousel par-dessus. Notre barre
+  biseautée garde ses 4 destinations et l'appel « Devenir partenaire » visibles à 320 comme à 390, rien n'y déborde.
+  **Aucune modif du site** : l'angle CONFIRME un choix existant, le menu repliable est écarté avec motif au backlog.
+  DA enrichie (entrée du 06/12 : « tant que la barre tient, rien ne se replie »). SEO : RAS, aucun fichier du site touché
+  (titres, JSON-LD, sitemap inchangés) ; la passe SEO de la semaine reste due au prochain run (B). Prochain run : B (SEO).
 
 - 2026-12-04 (routine, AXE B : audit, dimension **PERF ET POIDS RÉELS**, la plus ancienne de la rotation (06/11) ; les
   jours précédents : C le 03/12, B le 02/12 ; backlog A toujours sans item disponible sans Thomas). Commit cd5e6a7, EN
