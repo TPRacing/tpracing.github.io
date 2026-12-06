@@ -1575,6 +1575,29 @@ une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se v
 
 ## Journal
 
+- 2026-12-06 bis (routine, AXE B : audit, dimension **SEO TECHNIQUE + résultats Google réels + Search Console**, la
+  passe SEO hebdomadaire annoncée (dernière le 30/11) ; derniers axes C 06/12, B 04/12, C 03/12). T7 monté, À JOUR.
+  **Aucune modif du site**, journal seul. **Technique (5 pages)** : titles et descriptions uniques (27 à 65 et 102 à
+  148 caractères), 1 h1 par page, hiérarchie sans saut, 0 image sans alt, 0 cadratin, canonical sur les 4 pages
+  indexables, 404 en `noindex, follow`, 7 blocs JSON-LD valides, sitemap (lastmod 02/12 et 23/11) et llms.txt à jour ;
+  prod : 5 pages en 200 sous l'agent Googlebot, sitemap 200 `application/xml`, robots et llms.txt 200, build `built`
+  sur 8f893ba. **Search Console** (Chrome connecté, lecture seule) : 4 pages sur 4 indexées, 0 problème sur 90 jours ;
+  3 mois = 9 clics, 104 impressions, CTR 8,7 %, position 7,5 (« tpracing » 1 clic position 4,8, « tp racing » 6,2,
+  « papone » 43,3, plus 4 requêtes parasites « site:github.io amazon » d'un tiers, sans effet) ; Core Web Vitals : pas
+  assez de trafic pour des données terrain (attendu) ; sitemap TOUJOURS « Impossible de récupérer » (dernière lecture
+  23/11) ; **pilote.html toujours pas réexplorée depuis le 25/10** (Google affiche encore l'ancien titre « Thomas Papone
+  - Pilote | TPRacing » et la description d'avant le 23/11). **Google réel** : « TPRacing » → accueil 1er AVEC liens
+  annexes (Contact, Mentions légales), puis un homonyme moto (Tom Provost, « TP Racing ») sur Instagram et Facebook,
+  Pappers, LinkedIn asso ; « Thomas Papone » → accueil 1er, images du Progrès, LinkedIn perso, MyCitee, Kartcom ;
+  « site: » → les 4 pages ; « pilote karting Lyon » (circuits locaux) et « Caterham Academy France pilote » (Caterham)
+  → nous absents, attendu, aucun contenu à forcer. Nom de site affiché : toujours « GitHub » (changement du 30/11 pas
+  encore repris, à relire à la prochaine passe). Fausse piste écartée : réécrire les ancres « Le pilote » / « Voir le
+  parcours » en ancres à mots-clés, le contexte de la page suffit et ce serait du texte visible changé pour rien.
+  SEO : passe faite, RAS côté code. **Questions à Thomas (rappel groupé de la semaine)** : (a) cliquer « Demander une
+  indexation » pour pilote.html dans Search Console (6 semaines sans exploration, titre du 23/11 jamais vu) ? (b) sitemap
+  bloqué : supprimer puis renvoyer l'entrée `sitemap.xml` ? (c) correctif CSS prêt au backlog pour « Les derniers
+  posts » sous 721 px (case vide), à valider. Prochain run : A ou C.
+
 - 2026-12-06 (routine, AXE C : veille par captures, angle neuf **LE MENU SUR TÉLÉPHONE** ; les jours précédents : B le
   04/12, C le 03/12, B le 02/12 ; backlog A toujours sans item disponible sans Thomas). Run commencé le 05/12 sur un clone
   du scratchpad (T7 absent), repris le 06/12 après une coupure réseau, T7 revenu entre-temps : `git pull` fait sur le T7
