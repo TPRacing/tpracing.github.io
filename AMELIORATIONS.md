@@ -1261,6 +1261,13 @@ Pour la routine du feed Instagram (`maj-feed-insta-site`, section « Les dernier
 - [ ] `pilote.html` alt du post du 13/07 : « dossard 32 » met en avant un numéro qui n'est pas le 47. La règle
       du site est de ne citer aucun autre numéro. À retirer de l'alt.
 
+### Constat de l'audit LIENS n°5 du 07/12
+
+- [ ] **Alpes Industries Services : site en erreur 500** (« Error establishing a database connection », WordPress,
+  constaté le 07/12 en curl et dans le Chrome connecté ; sain le 18/11). Lien de la tuile gardé tant que la panne
+  peut être passagère. À relire aux prochains runs : si le site est toujours en erreur au 14/12, poser la question à
+  Thomas (tuile sans lien comme GPI, ou nouvelle adresse du partenaire), rien retiré sans lui.
+
 ### Constats de l'audit LIENS du 24/08 (49 URL externes, 68 liens internes, 203 refs d'assets)
 
 - [x] **La tuile SMD pointait vers le site du partenaire voisin.** Corrigé le 24/08 : `hexagonemotors.fr`
@@ -1574,6 +1581,24 @@ par `mask` (le masque ne compte pas dans l'intersection) ou observer un parent. 
 une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se vérifie par `complete/naturalWidth`.
 
 ## Journal
+
+- 2026-12-07 (routine, AXE B : audit, dimension **LIENS INTERNES ET EXTERNES**, n°5, pas auditée depuis le 18/11 ; les
+  jours précédents : B le 06/12 bis, C le 05-06/12, B le 04/12). T7 monté, À JOUR. **Aucune modif du site**, journal
+  seul. **Inventaire** : 5 pages, 37 URL externes (dont 7 vers le site lui-même), 309 références internes (HTML,
+  `srcset`, `url()` de styles.css, chemins de reflexes.js, icônes du webmanifest, liens de llms.txt et du sitemap).
+  **Sain** : 0 asset manquant, 0 ancre cassée (le seul « manquant » de styles.css est le `url(%23n)` interne au SVG
+  du grain, faux positif), tous les `target="_blank"` portent `rel="noopener"`, 3 cartes OG présentes et servies en
+  200. Prod : 5 pages, sitemap, robots, llms.txt en 200, page inexistante en 404, build `built` sur 7044200.
+  Externes : 16 des 17 sites partenaires liés en 200 avec le `<title>` de l'entreprise ; Midas 403 à curl et en
+  headless (Akamai) mais ouvert dans le Chrome connecté (115-117 rue Sully, inchangé) ; les 2 articles du Progrès et les
+  5 posts Instagram en 200 ; LinkedIn asso 200, LinkedIn perso (999 à curl) ouvert dans le navigateur ; Facebook 400
+  anti-robot connu ; YouTube, TikTok, Twitch 200 ; pages GitHub des mentions 200. GPI toujours « Site non publié »
+  Webador, les 4 tuiles sans lien restent sans lien. **Constat neuf** : `alpes-is.com` (tuile Alpes Industries
+  Services) répond **500 « Error establishing a database connection »** (WordPress), avec et sans www, en curl comme
+  dans le Chrome connecté ; le site était sain le 18/11 et Wayback le montre en 200 jusqu'au 10/08. Panne d'hébergement
+  probable et passagère : lien GARDÉ, à relire au prochain run (voir backlog). SEO : `lastmod` relus, cohérents (le seul
+  changement de pilote.html depuis le 23/11 est un retour à la ligne, texte identique), llms.txt à jour, RAS.
+  Prochain run : A ou C.
 
 - 2026-12-06 bis (routine, AXE B : audit, dimension **SEO TECHNIQUE + résultats Google réels + Search Console**, la
   passe SEO hebdomadaire annoncée (dernière le 30/11) ; derniers axes C 06/12, B 04/12, C 03/12). T7 monté, À JOUR.
