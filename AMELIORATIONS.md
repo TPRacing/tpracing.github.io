@@ -111,6 +111,39 @@ charte stricte, jamais de tiret décoratif, site léger. Cocher + consigner au J
       de 51 blocs sur 502 et faisait sauter le hero mobile de 27 px (CLS 0,046). `@font-face 'Inter secours'` (local Arial,
       size-adjust 106.2 %, ascent 91.22 %, descent 22.71 %) : 5 blocs sur 502, CLS 0 en prod. FAIT le 04/12 (cd5e6a7).
 
+### Idées de la veille 08/12 (angle neuf : LA PAGE 404, ce qu'un site de course montre quand le lien ne mène nulle part)
+
+Sites regardés sur une URL inexistante, en 1280 (haut + bas de page) et en 390 (DPR 2) : mclaren.com/racing,
+williamsf1.com, astonmartinf1.com, landonorris.com, charlesleclerc.com, oscarpiastri.com, premaracing.com,
+tonykart.com, kartrepublic.com, ressence.eu (hors sport auto), puis notre 404 en prod. Morts ou inexploitables pour
+l'angle : birelart.com (ERR_HTTP_RESPONSE_CODE_FAILURE), lusion.co (rendu client, renvoie 200 et un écran de
+chargement, aucune 404).
+
+- [x] **Une vraie photo sous le chiffre** (VU chez McLaren : Norris en combinaison papaya, main sur le visage, sous
+      « 404 / PAGE NOT FOUND » en blanc sur un voile rouge sombre ; chez Aston Martin : gros plan d'un pneu pluie,
+      « ERROR 404 / Page Not Found » posé en bas à gauche ; chez Norris : son casque en 3D PAR-DESSUS un « 4 4 »
+      géant jaune fluo, les deux 4 coupés par l'objet). Les 3 meilleures 404 du lot posent du RÉEL derrière leur
+      chiffre ; les 6 autres sont soit nues (Prema « Not found » en Courier, Tony Kart page Apache, Kart Republic
+      phrase italienne sur gris), soit propres et vides (Williams, Piastri, Ressence). Mécanisme McLaren/Aston : photo
+      plein cadre en `background`/`img` cover sous un voile sombre, texte blanc en bas. Notre 404 n'avait AUCUNE photo
+      (signal « template IA » de la liste des interdits) alors que son 404 outline or et son « SORTIE DE PISTE » sont
+      déjà les plus construits du lot. **Pourquoi c'est TPRacing** : la photo est le kart n°47 de Thomas, roues sur le
+      vibreur (la limite de la piste, littéralement), en duotone marine ; le 404 outline or reste le seul élément trop
+      grand. FAIT le 08/12 (1061062) : `fond-404.avif/.webp` (1600, 43 Ko) et `-m` (780, 24 Ko) depuis l'ORIGINAL
+      IMG_3486 du 09/03/2024 (retrouvé par `Etalonnage site/match.py`, distance 0,000 avec frise-kart-gold), script
+      `/Volumes/ TPT7/TPRacing/fond_404_build.py` ; voile `--voile` 50 → 42 % puis marine en bas ; le casque tombe
+      derrière le premier 4 du chiffre en 1280 comme en 390 (le geste Norris, sans 3D). Texte blanc à 7,4:1 minimum
+      sur la photo (pixel le plus clair derrière le paragraphe, 320 à 1680).
+- [ ] Écarté : **la photo du n°20 sous la pluie** (frise-kart, la plus belle matière du lot, gerbe d'eau dorée en
+      duotone). Essayée puis abandonnée : le numéro 20 se lisait sous le texte, et seul le 47 se met en avant.
+- [ ] Écarté : **la blague du chien** (Leclerc : « même Leo, son fidèle compagnon, a perdu la piste ici », photo de
+      son chien). Le ton est personnel et drôle mais il faudrait une photo et une phrase de Thomas ; notre « Sortie de
+      piste » fait déjà la métaphore de course. Si Thomas veut un clin d'œil perso, c'est une question pour lui.
+- [ ] Écarté : **la liste d'aide** (Williams : « vérifiez l'URL, revenez à l'accueil, contactez-nous » en puces).
+      Registre de support technique, nos 2 boutons disent la même chose en 2 gestes.
+- [ ] Constat SEO : **Williams et Aston Martin servent leur page d'erreur en HTTP 200** (soft 404, Google peut les
+      indexer comme des pages vides). La nôtre répond 404 avec `noindex, follow` : rien à changer, à garder.
+
 ### Idées de la veille 06/12 (angle neuf : LE MENU SUR TÉLÉPHONE, ce qu'un site de course montre quand on ouvre sa navigation en 390)
 
 Sites regardés en 1280 (haut + milieu) et en 390 (haut, menu ouvert à 250 ms puis à 1,7 s, puis menu défilé), le
@@ -1581,6 +1614,20 @@ par `mask` (le masque ne compte pas dans l'intersection) ou observer un parent. 
 une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se vérifie par `complete/naturalWidth`.
 
 ## Journal
+
+- 2026-12-08 (routine, AXE C : veille par captures, angle neuf **LA PAGE 404** ; les jours précédents : B le 07/12, B
+  le 06/12 bis, C le 06/12). T7 monté, À JOUR. 10 sites sur une URL inexistante en 1280 et 390 (McLaren, Williams,
+  Aston Martin, Norris, Leclerc, Piastri, Prema, Tony Kart, Kart Republic, Ressence), Birel et Lusion inexploitables.
+  Constat : les 3 meilleures 404 posent du réel derrière leur chiffre (photo du pilote, pneu, casque 3D), notre 404
+  n'avait aucune photo. **Fait (commit 1061062)** : fond photo de 404.html = le kart n°47 de Thomas roues sur le vibreur
+  (IMG_3486 du 09/03/2024, original retrouvé par signature), duotone marine très bas, voile `--voile`, AVIF/WebP desktop
+  1600 (43 Ko) et mobile 780 (24 Ko) via `image-set()` avec repli WebP ; le casque tombe derrière le 404 outline or.
+  Vérifié en local (route tp.local) à 320, 390, 1280 et 1680 : pas de débordement nouveau, seule « erreur » console =
+  le statut 404 voulu de la page, texte blanc à 7,4:1 minimum sur la photo ; le test de réflexes en dessous est
+  intact. Fausse piste écartée : la photo du n°20 sous la pluie (le 20 se lisait, seul le 47 se met en avant). SEO :
+  404.html reste `noindex, follow` et répond 404 (Williams et Aston Martin servent la leur en 200, soft 404) ; titre,
+  description et sitemap inchangés, RAS. DA enrichie (entrée du 08/12). Prochain run : A ou B (passe SEO hebdo vers
+  le 13/12, relire alpes-is.com le 14/12).
 
 - 2026-12-07 (routine, AXE B : audit, dimension **LIENS INTERNES ET EXTERNES**, n°5, pas auditée depuis le 18/11 ; les
   jours précédents : B le 06/12 bis, C le 05-06/12, B le 04/12). T7 monté, À JOUR. **Aucune modif du site**, journal

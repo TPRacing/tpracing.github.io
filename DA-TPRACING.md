@@ -1189,3 +1189,12 @@ motivés valent autant que les idées retenues, ils empêchent de re-proposer).
   bleu du navigateur ni `outline: none` sans remplaçant.** Captures : veille/btn-cmp.png (avant), veille/btn-cmp2.png
   et veille/pl-btn.png (après, 11 boutons en 1280 et 375), veille/pl-focus-*.png (les 8 sites) du scratchpad.
 
+- 2026-12-08 (veille LA PAGE 404, axe C) : **même la page d'erreur montre du réel : une photo de Thomas sous le
+  chiffre, jamais un chiffre seul sur un fond vide.** Sur 10 sites de course, les 404 qui ont une identité (McLaren :
+  le pilote sous un voile rouge ; Aston Martin : un pneu pluie en gros plan ; Norris : son casque devant un « 4 4 »
+  géant) posent toutes un objet ou une photo de course derrière le texte ; les autres sont des pages serveur nues ou
+  des colonnes de texte propres et vides. Règle : sur un écran sans contenu, la photo est en duotone marine TRÈS bas
+  (elle doit se lire en second, jamais concurrencer le chiffre outline or), elle montre le 47 et seulement le 47, et
+  son sujet dit la métaphore de la page (ici les roues sur le vibreur pour « Sortie de piste »). Corollaire : un
+  numéro de course autre que le 47 visible dans une photo de fond suffit à l'écarter (le n°20 sous la pluie, essayé
+  le même jour). Captures : v404/P_*.jpg (les 10 sites), v404/loc_planche.jpg (après, 1280/390/320) du scratchpad.
