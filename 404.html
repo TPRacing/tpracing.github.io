@@ -83,11 +83,22 @@
       text-align: center;
       overflow: hidden;
       color: var(--blanc);
+      /* (08/12) Une vraie photo sous le 404 : le kart n°47 roues sur le vibreur, en duotone
+         marine très bas (veille LA PAGE 404 : McLaren, Aston Martin, Norris posent tous du réel
+         derrière leur chiffre). La photo est déjà sombre à la source, le voile la fond dans le marine. */
+      --voile: linear-gradient(180deg, rgba(7, 11, 29, .5) 0%, rgba(13, 21, 38, .42) 55%, var(--marine) 100%);
       background:
         radial-gradient(ellipse 60% 50% at 50% 40%, rgba(212, 151, 38, .15), transparent 62%),
         radial-gradient(rgba(246, 247, 252, .035) 1px, transparent 1.5px),
-        linear-gradient(180deg, #070B1D 0%, #0d1526 68%, var(--marine) 100%);
-      background-size: auto, 26px 26px, auto;
+        var(--voile),
+        url(/assets/img/fond-404.webp) center 62% / cover no-repeat #070B1D;
+      background-image:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(212, 151, 38, .15), transparent 62%),
+        radial-gradient(rgba(246, 247, 252, .035) 1px, transparent 1.5px),
+        var(--voile),
+        image-set(url(/assets/img/fond-404.avif) type("image/avif"), url(/assets/img/fond-404.webp) type("image/webp"));
+      background-size: auto, 26px 26px, auto, cover;
+      background-position: center, 0 0, center, center 62%;
       padding: 140px 6% 96px;
     }
     .hero-404 .embleme-fond {
@@ -138,6 +149,19 @@
       background: var(--or); /* (23/09) filet or : le damier se fait rare */
     }
     @media (max-width: 560px) {
+      .hero-404 {
+        background-image:
+          radial-gradient(ellipse 60% 50% at 50% 40%, rgba(212, 151, 38, .15), transparent 62%),
+          radial-gradient(rgba(246, 247, 252, .035) 1px, transparent 1.5px),
+          var(--voile),
+          url(/assets/img/fond-404-m.webp);
+        background-image:
+          radial-gradient(ellipse 60% 50% at 50% 40%, rgba(212, 151, 38, .15), transparent 62%),
+          radial-gradient(rgba(246, 247, 252, .035) 1px, transparent 1.5px),
+          var(--voile),
+          image-set(url(/assets/img/fond-404-m.avif) type("image/avif"), url(/assets/img/fond-404-m.webp) type("image/webp"));
+        background-position: center, 0 0, center, center 70%;
+      }
       .hero-404 h1 { font-size: 1.5rem; }
       .err-404 { -webkit-text-stroke-width: 2px; }
     }
