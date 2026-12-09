@@ -443,7 +443,7 @@ carlossainz.es, haasf1team.com, alpinef1.com, mercedesamgf1.com, fernandoalonso.
   un décompte affirmerait les deux. À rouvrir seulement si Thomas est inscrit et le calendrier définitif.
 - [ ] Écarté : **bloc d'état « Prochaine course » dans le hero pilote** (Sainz). Même raison, et le hero porte déjà
   « Saison 2027 » + « Pilote 47 ».
-- [ ] Idée en réserve, à tester un jour de design : **la flèche à deux pointes entre un libellé et une année** (VU chez
+- [ ] ~~Idée en réserve~~ ÉCARTÉE le 09/12 (test des 4 questions, question 2 : aucune flèche ni chevron dans le vocabulaire maison, et « 18 entreprises depuis 2022 » est déjà posé au-dessus d'un filet marine) : **la flèche à deux pointes entre un libellé et une année** (VU chez
   Alpine : « OUR PARTNERS ← (filet) → 2026 », filet fin pleine largeur qui relie le titre de section au millésime, Bebas
   condensé). Pourquoi TPRacing possible : « Ils roulent avec nous ←→ depuis 2022 » dirait la fidélité sans phrase. À
   passer au test des 4 questions avant (risque : un filet de plus sur une page qui en a déjà).
@@ -683,6 +683,7 @@ Section RÉCUPÉRÉE le 27/07 : elle était restée non commitée sur le T7 depu
 - [ ] Plaque signalétique pilote façon plaque d'homologation CIK-FIA (rivets et filets or, champs Bebas gravés ; UNIQUEMENT infos déjà publiées) — oscarpiastri.com transposé à l'esthétique karting
 - [ ] « L'équipe derrière le 47 » : grille de cartes rôles/noms, place de figure fondatrice au père — tuukkataponen.com (page Taustatiimi) — ATTEND noms et rôles validés par Thomas
 - [ ] Contact en 3 portes PARTENARIAT / PRESSE / COMMUNAUTÉ (mailto pré-remplis) + email cliquer-copier flash « COPIÉ » — premaracing.com + Podium/studio San Rita (Awwwards SOTD 27/06/2026) [recoupe « contact 2 canaux » de la veille 26/07 : fusionner au moment de faire]
+  [09/12 : la moitié « cliquer-copier » est FAITE (commit e6a0d67) : bouton « Copier l'adresse » sous l'email de contact.html, caché sans JS ni presse-papiers, carré biseauté or au repos, pastille damier + « Adresse copiée » 2,6 s, annonce `role=status` ; repli mailto si l'écriture échoue. Les 3 portes avec mailto pré-remplis restent à décider avec Thomas (objets des mails).]
 - [ ] Galerie en planche-contact argentique 35 mm (bandes perforées SVG, numéros de vue « TP-47 / 03A », ±0,5° de rotation) — tendance « Imperfection is in » (lummi.ai/blog/2026-design-trend) ; prolonge le grain + récit héritage
 - [ ] T et P révélés en contour or dans un intertitre plein (« TRANSMETTRE LA PASSION ») ± manifeste 3 piliers — Team WRT « WE ARE A TEAM » (w-racingteam.com) + G2/100 Thieves ; vérifier la zone de protection T-P de la charte
 - [ ] Micro-tâches (trop petites pour une journée, à glisser dans un prochain chantier) : ~~text-wrap balance/pretty~~ [FAIT 26/07] ; ~~Speculation Rules~~ [FAIT 26/07] ; popover natif ancré sur les logos partenaires [repris au backlog 26/07] ; ~~morph View Transition intra-page de la lightbox~~ [FAIT 05/08] ; ~~accordéon details/summary stylé pour mentions légales~~ [ÉCARTÉ 22/11 : 7 sections courtes, replier le texte légal gênerait la lecture et la recherche Ctrl+F, aucun gain] ; microcopie « voix radio d'écurie »
@@ -1614,6 +1615,19 @@ par `mask` (le masque ne compte pas dans l'intersection) ou observer un parent. 
 une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se vérifie par `complete/naturalWidth`.
 
 ## Journal
+
+- 2026-12-09 (routine, AXE A : finition, pas d'axe A depuis le 29/11 ; les jours précédents : C le 08/12, B le 07/12, B
+  le 06/12 bis). T7 monté, À JOUR. **Passe visuelle** des 5 pages écran par écran (scroll réel, 1280 et 390, harnais
+  `cap/cap.py` du scratchpad) : rien de cassé ; le décalage vu dans la dernière rangée du mur des partenaires était
+  l'apparition en cours (mesuré après 5 s : 19 cases alignées à 118 px). **Fait (commit e6a0d67)** : bouton « Copier
+  l'adresse » sous l'email de contact.html (moitié actionnable de l'idée de la veille 21/07), utile quand le lien
+  mailto n'ouvre rien (webmail sans messagerie installée). Caché sans JS ou hors contexte sécurisé, repos = carré
+  biseauté or, copié = pastille damier + « Adresse copiée » pendant 2,6 s, annonce lecteur d'écran par un
+  `role=status` masqué, repli sur le mailto si l'écriture échoue. Vérifié en local (https://tp.local routé, droits
+  presse-papiers) à 320, 375, 1000 et 1280 : presse-papiers = l'adresse exacte, aucun débordement nouveau ; EN PROD (workflow Pages `success`, marqueur
+  présent) testé au clic en 1280 et 375 : adresse copiée, 0 erreur console. Écartée : la flèche à deux pointes d'Alpine (signe étranger au vocabulaire). SEO : RAS (texte ajouté par JS
+  seulement, title, description, JSON-LD et sitemap inchangés). DA enrichie (entrée du 09/12). Prochain run : B ou C
+  (passe SEO hebdo vers le 13/12, relire alpes-is.com le 14/12).
 
 - 2026-12-08 (routine, AXE C : veille par captures, angle neuf **LA PAGE 404** ; les jours précédents : B le 07/12, B
   le 06/12 bis, C le 06/12). T7 monté, À JOUR. 10 sites sur une URL inexistante en 1280 et 390 (McLaren, Williams,

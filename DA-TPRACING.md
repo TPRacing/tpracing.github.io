@@ -1198,3 +1198,12 @@ motivés valent autant que les idées retenues, ils empêchent de re-proposer).
   son sujet dit la métaphore de la page (ici les roues sur le vibreur pour « Sortie de piste »). Corollaire : un
   numéro de course autre que le 47 visible dans une photo de fond suffit à l'écarter (le n°20 sous la pluie, essayé
   le même jour). Captures : v404/P_*.jpg (les 10 sites), v404/loc_planche.jpg (après, 1280/390/320) du scratchpad.
+- 2026-12-09 (finition, axe A) : **un état d'interface se dit avec les signes maison, et le damier veut dire « fini ».**
+  Le bouton « Copier l'adresse » de contact.html porte au repos le carré biseauté or de 10 px (la géométrie exacte du
+  signe de liste : les deux coins coupés, 3 px) et passe, une fois l'adresse copiée, à une pastille damier de 12 px
+  (tuile conique 6 px, la recette des surtitres). Le drapeau à damier, c'est la fin de course : le sens existe déjà dans
+  le sport, on ne dessine ni coche ni icône de presse-papiers, qui seraient un deuxième langage. Libellé Bebas Bold
+  interlettré, gris au repos et marine copié, aucun aplat ni toast flottant. Vérifié au rendu à 320, 375, 1000 et 1280
+  (captures repos_*.png et copie_*.png du scratchpad du 09/12). Écartée le même jour : **la flèche à deux pointes
+  d'Alpine** pour « 18 entreprises depuis 2022 » : aucun signe flèche ni chevron n'existe dans le vocabulaire (constat
+  du 11/08), l'importer échoue à la question 2 du test.
