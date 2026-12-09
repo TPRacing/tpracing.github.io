@@ -230,6 +230,53 @@
       transition: color .2s ease;
     }
     .contact-adresse:hover { color: var(--or); }
+    /* (09/12) Copier l'adresse : le lien mailto n'ouvre rien quand le visiteur
+       écrit depuis un webmail sans messagerie installée. Le bouton reste caché
+       sans JS ou sans presse-papiers. Repos = carré biseauté or (le signe de liste
+       maison) ; copié = pastille damier, le drapeau : c'est fait. */
+    .contact-copier {
+      grid-column: 2;
+      grid-row: 3;
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 2px;
+      padding: 8px 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--f-label);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gris);
+      transition: color .2s ease;
+    }
+    .contact-copier[hidden] { display: none; }
+    .contact-copier::before {
+      content: "";
+      width: 10px; height: 10px;
+      flex-shrink: 0;
+      background: var(--or);
+      clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 3px, 100% 100%, 3px 100%, 0 calc(100% - 3px));
+    }
+    .contact-copier:hover { color: var(--marine); }
+    .contact-copier.copie { color: var(--marine); }
+    .contact-copier.copie::before {
+      width: 12px; height: 12px;
+      clip-path: none;
+      background: repeating-conic-gradient(var(--or) 0% 25%, transparent 0% 50%);
+      background-size: 6px 6px;
+    }
+    .contact-copier-etat {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
     .contact-carte {
       background: #fff;
       border: 1px solid rgba(30, 38, 53, .1);
@@ -309,6 +356,7 @@
       .contact-grille { grid-template-columns: 1fr; }
       .contact-une .contact-carte { display: flex; padding: 32px 24px 28px; }
       .contact-adresse { margin-top: 10px; align-self: flex-start; }
+      .contact-copier { align-self: flex-start; }
     }
 
     /* (15/11) Le subgrid du 22/09 alignait les boutons de trois cartes posées côte à côte.
@@ -366,6 +414,8 @@
           <h2>Par email</h2>
           <p>Le canal des dossiers et des demandes détaillées&nbsp;: partenariat, presse, organisation. Écrivez-nous, on vous répond.</p>
           <a class="contact-adresse" href="mailto:contact.tpracing@gmail.com">contact.tpracing<wbr>@gmail.com</a>
+          <button class="contact-copier" type="button" data-adresse="contact.tpracing@gmail.com" hidden>Copier l'adresse</button>
+          <span class="contact-copier-etat" role="status"></span>
         </div>
       </div>
       <div class="contact-carte rvl" data-d="1">
@@ -438,6 +488,27 @@
       addEventListener('scroll', maj, { passive: true });
       addEventListener('resize', maj, { passive: true });
       maj();
+    })();
+    // Copier l'adresse email (09/12) : seulement si le presse-papiers est disponible
+    (function () {
+      const bt = document.querySelector('.contact-copier');
+      const etat = document.querySelector('.contact-copier-etat');
+      if (!bt || !navigator.clipboard || !window.isSecureContext) return;
+      bt.hidden = false;
+      let minuterie;
+      bt.addEventListener('click', () => {
+        navigator.clipboard.writeText(bt.dataset.adresse).then(() => {
+          bt.textContent = 'Adresse copiée';
+          bt.classList.add('copie');
+          etat.textContent = 'Adresse email copiée dans le presse-papiers';
+          clearTimeout(minuterie);
+          minuterie = setTimeout(() => {
+            bt.textContent = "Copier l'adresse";
+            bt.classList.remove('copie');
+            etat.textContent = '';
+          }, 2600);
+        }, () => { location.href = 'mailto:' + bt.dataset.adresse; });
+      });
     })();
     const navbar = document.getElementById('navbar');
     const majNav = () => navbar.classList.toggle('solide', scrollY > 60);
