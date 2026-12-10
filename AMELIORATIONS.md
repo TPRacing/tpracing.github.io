@@ -1616,6 +1616,24 @@ une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se v
 
 ## Journal
 
+- 2026-12-10 (routine, AXE B : audit, dimension **ACCESSIBILITÉ**, n°4, la plus ancienne de la rotation (15/11) ; les
+  jours précédents : A le 09/12, C le 08/12, B le 07/12). T7 monté, À JOUR. **Aucune modif du site**, journal seul.
+  Harnais Playwright (Chrome système, route tp.local) + axe-core 4.10.2 (WCAG 2.0/2.1/2.2 A et AA + bonnes pratiques)
+  après défilement complet, parcours Tab complet, puis mouvement réduit, sur les 5 pages en 1280, 390 et 320.
+  **Sain** : 0 erreur console, 0 animation en cours sous `prefers-reduced-motion` (15 vues), parcours Tab de
+  42/35/24/23/22 arrêts en 1280 (inchangé depuis le 15/11), anneau visible à chaque arrêt. Les 3 focus vus « hors
+  écran » (« Soutenir la saison », « Le volant se transmet », première vignette Insta) = défilement doux en cours,
+  en place à 1,5 s. Cibles sous 24 px = liens dans le texte des mentions et de contact (exception « en ligne » du
+  2.5.8). Alertes contraste de « Le volant / se transmet » = titre lu avant sa révélation au scroll (mesuré au milieu
+  de la section : opacité 1, 0 violation, 1280 et 390), artefact déjà noté le 15/11. **Nouveautés depuis le 15/11
+  contrôlées** : bouton « Copier l'adresse » (contact.html, en https routé) atteint au Tab, anneau or + marine net
+  autour du texte, Entrée = presse-papiers exact, « Adresse email copiée dans le presse-papiers » dans le `role=status`,
+  libellé visible « Adresse copiée » (1280 et 375) ; fond photo de la 404 en contraste forcé clair et sombre : Chrome
+  retire la photo, texte et boutons lisibles, logo dans la bonne version. **Reste, inchangé** : l'or sur clair de
+  « avec nous » (2,37:1, titre large) et de « Le volant, lui, se transmet. » sous la 404 (2,37:1, 15 px), toujours la
+  question du 15/07 à Thomas. SEO : RAS (rien de modifié). Prochain run : A ou C (passe SEO hebdo vers le 13/12,
+  relire alpes-is.com le 14/12).
+
 - 2026-12-09 (routine, AXE A : finition, pas d'axe A depuis le 29/11 ; les jours précédents : C le 08/12, B le 07/12, B
   le 06/12 bis). T7 monté, À JOUR. **Passe visuelle** des 5 pages écran par écran (scroll réel, 1280 et 390, harnais
   `cap/cap.py` du scratchpad) : rien de cassé ; le décalage vu dans la dernière rangée du mur des partenaires était
