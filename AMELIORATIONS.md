@@ -1297,7 +1297,7 @@ Pour la routine du feed Instagram (`maj-feed-insta-site`, section « Les dernier
 
 ### Constat de l'audit LIENS n°5 du 07/12
 
-- [ ] **Alpes Industries Services : site en erreur 500** (« Error establishing a database connection », WordPress,
+- [x] RÉSOLU le 12/12 (alpes-is.com de nouveau en 200, avec et sans www, titre « ALPES » servi ; panne passagère, lien gardé) : **Alpes Industries Services : site en erreur 500** (« Error establishing a database connection », WordPress,
   constaté le 07/12 en curl et dans le Chrome connecté ; sain le 18/11). Lien de la tuile gardé tant que la panne
   peut être passagère. À relire aux prochains runs : si le site est toujours en erreur au 14/12, poser la question à
   Thomas (tuile sans lien comme GPI, ou nouvelle adresse du partenaire), rien retiré sans lui.
@@ -1615,6 +1615,34 @@ par `mask` (le masque ne compte pas dans l'intersection) ou observer un parent. 
 une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se vérifie par `complete/naturalWidth`.
 
 ## Journal
+
+- 2026-12-12 (routine, AXE B : audit, dimension **SEO TECHNIQUE + résultats Google réels + Search Console**, la passe
+  SEO hebdomadaire (dernière le 06/12 bis) ; les jours précédents : B le 10/12, A le 09/12, C le 08/12, pas de run le
+  11/12). T7 monté, À JOUR. **Aucune modif du site**, journal seul. **Technique (5 pages)** : titles uniques (27 à 65
+  caractères), descriptions uniques (102 à 148), 1 h1 par page, aucun saut de niveau, 0 image sans alt sur 56, 0
+  cadratin, canonical sur les 4 pages indexables, 404 en `noindex, follow`, JSON-LD valides (SportsOrganization,
+  WebSite `name` « TPRacing » + `alternateName`, WebPage, ProfilePage + Person, ContactPage, 2 BreadcrumbList),
+  `og:site_name` « TPRacing », sitemap et llms.txt cohérents (le changement de contact.html du 09/12 = bouton posé par
+  JS, `lastmod` laissé au 02/12). **Prod** : 5 pages en 200 sous l'agent Googlebot (0,18 à 0,35 s), sitemap 200
+  `application/xml`, robots et llms.txt 200, page inexistante en 404, build `built` sur 5a03593. **Search Console**
+  (Chrome connecté, lecture seule) : 3 mois = 9 clics, 103 impressions, CTR 8,7 %, position 7,5 (stable) ; requêtes
+  « tp racing » 5 imp., « tpe racing » 3, « papone » 3, « tpracing » 1, plus les 4 requêtes parasites « site:github.io
+  amazon » ; sitemap TOUJOURS « Impossible de récupérer » (dernière lecture 23/11, aucune tentative depuis) ; l'URL
+  directe de l'outil d'inspection renvoie une 404 Google (il faut passer par la barre de recherche, non fait en lecture
+  seule). **Google réel** : « site: » → les 4 pages, **pilote.html toujours avec l'ancien titre « Thomas Papone -
+  Pilote | TPRacing » et la description d'avant le 23/11** (7 semaines sans exploration) ; nom de site toujours
+  « GitHub » sur les 4 résultats ; « TPRacing » → accueil 1er (description du 02/12 reprise), puis l'homonyme moto
+  Tom Provost, Pappers, LinkedIn asso, Gazette, Vidasso ; « Thomas Papone » → accueil 1er, images du Progrès, LinkedIn
+  perso, MyCitee, LinkedIn asso : **pilote.html n'apparaît pas sur le nom du pilote**, l'accueil prend la place.
+  Constat : le nom de site « GitHub » vient très probablement de l'hébergement sur un sous-domaine partagé
+  `github.io` (le balisage WebSite est correct depuis le 30/11) ; seul un domaine propre le réglerait (tpracing.fr
+  libre, rien acheté, décision de Thomas). **Alpes IS** : alpes-is.com de nouveau en 200 (avec et sans www), item du
+  backlog coché, lien gardé. Fausse piste écartée : remonter le `lastmod` de pilote.html pour forcer une exploration
+  (sitemap illisible par Google, et dater un changement qui n'existe pas). SEO : passe faite, RAS côté code.
+  **Questions à Thomas (rappel groupé, inchangées)** : (a) « Demander une indexation » de pilote.html dans Search
+  Console (titre du 23/11 jamais vu, absente sur « Thomas Papone ») ; (b) supprimer puis renvoyer `sitemap.xml` dans
+  Search Console ; (c) correctif CSS prêt pour « Les derniers posts » sous 721 px ; (d) un domaine propre (tpracing.fr)
+  remplacerait « GitHub » comme nom de site dans Google. Prochain run : A ou C.
 
 - 2026-12-10 (routine, AXE B : audit, dimension **ACCESSIBILITÉ**, n°4, la plus ancienne de la rotation (15/11) ; les
   jours précédents : A le 09/12, C le 08/12, B le 07/12). T7 monté, À JOUR. **Aucune modif du site**, journal seul.
