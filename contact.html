@@ -350,8 +350,10 @@
       position: relative;
       z-index: 1;
     }
-    .contact-info a { color: var(--marine); text-decoration: underline; text-decoration-color: rgba(212, 151, 38, .6); text-underline-offset: 3px; }
-    .contact-info a:hover { color: var(--or); }
+    .contact-info a { color: var(--marine); text-decoration: underline; text-decoration-color: rgba(212, 151, 38, .6); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    /* Survol : le texte reste marine (l'or en texte sur clair = 2,38:1), c'est le filet or qui s'affirme. */
+    .contact-info a:hover { text-decoration-color: var(--or); text-decoration-thickness: 3px; }
+    @media (prefers-reduced-motion: no-preference) { .contact-info a { transition: text-decoration-color .15s ease, text-decoration-thickness .15s ease; } }
     @media (max-width: 900px) {
       .contact-grille { grid-template-columns: 1fr; }
       .contact-une .contact-carte { display: flex; padding: 32px 24px 28px; }
