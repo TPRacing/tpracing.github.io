@@ -111,6 +111,36 @@ charte stricte, jamais de tiret décoratif, site léger. Cocher + consigner au J
       de 51 blocs sur 502 et faisait sauter le hero mobile de 27 px (CLS 0,046). `@font-face 'Inter secours'` (local Arial,
       size-adjust 106.2 %, ascent 91.22 %, descent 22.71 %) : 5 blocs sur 502, CLS 0 en prod. FAIT le 04/12 (cd5e6a7).
 
+### Idées de la veille 13/12 (angle neuf : LE LIEN DANS LE TEXTE, comment un site de course marque un lien au milieu d'une phrase, au repos et au survol)
+
+Sites regardés en 1280 et 390, repos et survol, crops zoomés autour de chaque lien + styles calculés (`liens-texte/scan.py`
+du scratchpad) : GOV.UK (vehicle-tax), FIA (une actualité), 24h-lemans.com (une actualité), Hodinkee (un article),
+FIA WEC (une actualité), FIA Karting (une actualité) ; Petrolicious et Singer n'ont montré que des liens de bandeau cookies.
+Sans lien dans le texte de leurs actualités : McLaren (heritage), The Race, Motorsport.com, Formule E, Alpine, Rapha,
+Kinfolk ; newsroom.porsche.com a renvoyé sa 404 ; Williams, Norris : aucun article trouvé depuis l'accueil.
+
+- [x] **Au survol, c'est le trait qui s'affirme, pas le texte qui change de couleur.** VU chez GOV.UK : lien souligné
+      1 px décalé de 3 px au repos, et au survol le trait passe à 3 px (`text-decoration-thickness: 1px` → `3px`), la
+      couleur fonce à peine. Le Mans (fond marine profond, texte blanc) fait l'inverse : texte ET trait passent au rouge
+      de la marque au survol ; FIA WEC retire le soulignement ; FIA et FIA Karting n'ont aucun trait (couleur seule) ;
+      Hodinkee dessine un trait fin en `linear-gradient` de fond (tuile 2 x 2,1 px), inchangé au survol.
+      **Constat chez nous** : `.legal-corps a` (mentions-legales.html) et `.contact-info a` (contact.html) passaient
+      au survol en TEXTE OR sur fond clair, 2,38:1, la question jamais tranchée de l'or sur clair, sur du texte courant
+      de 15 à 16 px. **FAIT le 13/12 (commit 899bf62)** : le texte reste marine, le filet or 1 px à 60 % devient or plein
+      3 px au survol, transition 0,15 s seulement si le mouvement n'est pas réduit. Pourquoi c'est TPRacing : l'or reste
+      à sa place d'accent (un filet, jamais le texte), et le geste est celui du soulignement or de la nav et de l'adresse
+      de contact (3 px) : le lien survolé prend l'épaisseur des liens de marque.
+- [ ] Laissé, à regarder à froid : **`.contact-adresse` (la grande adresse de contact.html) passe encore en or au
+      survol** (Bebas 44 px, 2,38:1, sous le seuil de 3:1 même en grand). Elle porte déjà au repos le filet or 3 px, donc
+      le même geste ne suffit pas : pistes, un filet qui passe à 5 px ou le carré biseauté qui s'allume ; ne pas toucher
+      sans un œil neuf, c'est le point focal de la page.
+- [ ] Écarté : **le texte en gras pour les liens (Le Mans)**. Dans un texte en Inter 400, le gras ferait concurrence aux
+      titres Korataki et casserait le gris typographique des mentions légales.
+- [ ] Écarté : **le lien sans trait, couleur seule (FIA, FIA Karting)**. En marine sur gris bleuté, un lien sans trait
+      ne se distingue plus du texte (critère 1.4.1 : la couleur seule ne suffit pas).
+- [ ] Écarté : **le trait dessiné en dégradé de fond (Hodinkee)**. Mécanisme d'avant `text-decoration-thickness` ;
+      il perd le saut des jambages (`text-decoration-skip-ink`), que nos captures montrent net sous « p » et « q ».
+
 ### Idées de la veille 08/12 (angle neuf : LA PAGE 404, ce qu'un site de course montre quand le lien ne mène nulle part)
 
 Sites regardés sur une URL inexistante, en 1280 (haut + bas de page) et en 390 (DPR 2) : mclaren.com/racing,
@@ -1615,6 +1645,18 @@ par `mask` (le masque ne compte pas dans l'intersection) ou observer un parent. 
 une image saine (course `loading="lazy"` + même fichier en CSS) : un refus se vérifie par `complete/naturalWidth`.
 
 ## Journal
+
+- 2026-12-13 (routine, AXE C : veille par captures, angle neuf **LE LIEN DANS LE TEXTE** ; les jours précédents : B le
+  12/12, B le 10/12, A le 09/12, C le 08/12). T7 monté, À JOUR. 15 sites tentés, 6 exploitables (GOV.UK, FIA,
+  24h-lemans.com, Hodinkee, FIA WEC, FIA Karting) en 1280/390, repos + survol, crops zoomés + styles calculés.
+  **Corrigé le jour même (commit 899bf62, EN LIGNE)** : les liens du texte de mentions-legales.html et de contact.html
+  passaient au survol en texte or sur clair (2,38:1) ; désormais le texte reste marine et le filet or passe de 1 px à
+  60 % à 3 px plein (geste vu chez GOV.UK, dit avec notre filet or), transition coupée en mouvement réduit. Vérifié au
+  rendu local 1280/375 (repos et survol) puis en prod : build `success`, marqueur présent sur les 2 pages, accueil 200.
+  Laissé : la grande adresse de contact.html passe encore en or au survol (point focal, à regarder à froid). Écartés :
+  liens en gras (Le Mans), couleur seule sans trait (FIA), trait en dégradé de fond (Hodinkee). **SEO** : modif CSS
+  seule, aucun texte, titre ou balisage touché ; `lastmod` du sitemap laissé (contenu inchangé). RAS. Prochain run :
+  A ou B (passe SEO hebdo vers le 19/12).
 
 - 2026-12-12 (routine, AXE B : audit, dimension **SEO TECHNIQUE + résultats Google réels + Search Console**, la passe
   SEO hebdomadaire (dernière le 06/12 bis) ; les jours précédents : B le 10/12, A le 09/12, C le 08/12, pas de run le

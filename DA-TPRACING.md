@@ -1207,3 +1207,9 @@ motivés valent autant que les idées retenues, ils empêchent de re-proposer).
   (captures repos_*.png et copie_*.png du scratchpad du 09/12). Écartée le même jour : **la flèche à deux pointes
   d'Alpine** pour « 18 entreprises depuis 2022 » : aucun signe flèche ni chevron n'existe dans le vocabulaire (constat
   du 11/08), l'importer échoue à la question 2 du test.
+- 2026-12-13 (veille, axe C, LE LIEN DANS LE TEXTE) : **au survol, l'or s'épaissit, il ne se déverse jamais dans le
+  texte.** Un lien dans une phrase est marine, souligné d'un filet or 1 px à 60 % décalé de 3 px ; au survol le filet
+  passe or plein 3 px (l'épaisseur du soulignement de la nav et de l'adresse de contact) et le texte RESTE marine.
+  Interdit constaté : passer un texte courant en or sur fond clair (2,38:1), même le temps d'un survol. Référence :
+  GOV.UK, qui épaissit le trait de 1 à 3 px au survol au lieu de changer la couleur ; contre-exemples : Le Mans (texte
+  et trait au rouge de marque), FIA (couleur seule, sans trait). Captures : liens-texte/P1 à P6.png du scratchpad du 13/12.
